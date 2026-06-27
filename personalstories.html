@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Personal Stories — MindSync</title>
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="personalstories.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="logo">🧠 Mind<span>Sync</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="journal.html">Journal</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="personalstories.html" class="nav-active">Personal Stories</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="contactus.html">Contact Us</a>
+      <div class="auth-buttons">
+        <a href="login.html" class="login-btn">Log In</a>
+        <a href="signup.html" class="signup-btn">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+  <section class="ps-hero">
+    <div class="ps-hero-inner">
+      <span class="ps-eyebrow">Real people. Real journeys.</span>
+      <h1 class="ps-hero-title">You are not alone<span class="ps-dot">.</span></h1>
+      <p class="ps-hero-sub">
+        Stories of people who walked through darkness and found their way back.
+        Read, connect, and share your own chapter.
+      </p>
+      <div class="ps-hero-stats">
+        <div class="ps-stat">
+          <span class="ps-stat-num" id="stat-stories">247</span>
+          <span class="ps-stat-label">Stories shared</span>
+        </div>
+        <div class="ps-stat-divider"></div>
+        <div class="ps-stat">
+          <span class="ps-stat-num">12k+</span>
+          <span class="ps-stat-label">Readers helped</span>
+        </div>
+        <div class="ps-stat-divider"></div>
+        <div class="ps-stat">
+          <span class="ps-stat-num">38</span>
+          <span class="ps-stat-label">Countries</span>
+        </div>
+      </div>
+      <button class="ps-cta-btn" onclick="openModal()">
+        <i data-lucide="pen-line"></i>
+        Share My Story
+      </button>
+    </div>
+    <div class="ps-hero-orb"></div>
+    <div class="ps-hero-orb ps-hero-orb2"></div>
+  </section>
+
+
+  <!-- ================= FILTER BAR ================= -->
+  <section class="ps-filter-section">
+    <div class="ps-filter-inner">
+
+      <div class="ps-filter-tags" id="filterTags">
+        <button class="ps-tag active" data-filter="all">All Stories</button>
+        <button class="ps-tag" data-filter="depression">Depression</button>
+        <button class="ps-tag" data-filter="anxiety">Anxiety</button>
+        <button class="ps-tag" data-filter="grief">Grief & Loss</button>
+        <button class="ps-tag" data-filter="stress">Stress & Burnout</button>
+        <button class="ps-tag" data-filter="loneliness">Loneliness</button>
+        <button class="ps-tag" data-filter="trauma">Trauma</button>
+        <button class="ps-tag" data-filter="recovery">Recovery</button>
+      </div>
+
+      <div class="ps-search-wrap">
+        <i data-lucide="search" class="ps-search-icon"></i>
+        <input type="text" class="ps-search" id="storySearch" placeholder="Search stories…">
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= FEATURED STORY ================= -->
+  <section class="ps-featured-section">
+    <div class="ps-container">
+      <div class="ps-featured-card">
+        <div class="ps-featured-left">
+          <span class="ps-featured-badge">
+            <i data-lucide="star"></i> Featured Story
+          </span>
+          <h2 class="ps-featured-title">"I stopped pretending I was fine"</h2>
+          <p class="ps-featured-excerpt">
+            For three years I smiled at work, came home, and cried in the shower. I told everyone I was fine because I believed I was supposed to be. The day I finally said "I'm not okay" out loud — to another human, not just my journal — everything shifted. Not immediately. But the door cracked open and light came through.
+          </p>
+          <div class="ps-featured-meta">
+            <div class="ps-avatar ps-avatar-lg" style="background: linear-gradient(135deg,#8e6bff,#c36bc4)">SR</div>
+            <div>
+              <p class="ps-author-name">Shreya R.</p>
+              <p class="ps-author-detail">Bangalore · Depression · 2 years in recovery</p>
+            </div>
+          </div>
+          <div class="ps-featured-actions">
+            <button class="ps-read-btn" onclick="openFeatured()">Read Full Story</button>
+            <button class="ps-heart-btn" id="featuredHeart" onclick="toggleHeart(this)">
+              <i data-lucide="heart"></i>
+              <span>1.2k</span>
+            </button>
+          </div>
+        </div>
+        <div class="ps-featured-right">
+          <div class="ps-quote-block">
+            <div class="ps-quote-mark">"</div>
+            <p>The day I said 'I'm not okay' out loud, everything shifted.</p>
+          </div>
+          <div class="ps-tag-chips">
+            <span class="ps-chip depression">Depression</span>
+            <span class="ps-chip recovery">Recovery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= STORIES GRID ================= -->
+  <section class="ps-grid-section">
+    <div class="ps-container">
+
+      <div class="ps-section-header">
+        <h2>Community Stories</h2>
+        <p>Every story here is a hand reaching out to yours.</p>
+      </div>
+
+      <div class="ps-grid" id="storiesGrid">
+
+        <!-- Story Card 1 -->
+        <article class="ps-card" data-category="anxiety" data-id="s1">
+          <div class="ps-card-top">
+            <span class="ps-chip anxiety">Anxiety</span>
+            <button class="ps-bookmark" onclick="toggleBookmark(this)" aria-label="Bookmark">
+              <i data-lucide="bookmark"></i>
+            </button>
+          </div>
+          <h3 class="ps-card-title">"My panic attacks taught me something I didn't expect"</h3>
+          <p class="ps-card-excerpt">It started at a grocery store checkout. My heart raced, I couldn't breathe, I thought I was dying. The paramedics said panic attack. I said: how do I never feel this again? Turns out the answer wasn't avoidance…</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#5dc9e2,#2a7abf)">AM</div>
+              <div>
+                <p class="ps-author-name">Arjun M.</p>
+                <p class="ps-author-detail">Mumbai · 8 min read</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>84</span></button>
+              <button class="ps-comment-btn" onclick="openComments('s1')"><i data-lucide="message-circle"></i><span>12</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story Card 2 -->
+        <article class="ps-card" data-category="grief" data-id="s2">
+          <div class="ps-card-top">
+            <span class="ps-chip grief">Grief & Loss</span>
+            <button class="ps-bookmark" onclick="toggleBookmark(this)" aria-label="Bookmark">
+              <i data-lucide="bookmark"></i>
+            </button>
+          </div>
+          <h3 class="ps-card-title">"Losing my mother cracked me open — and rebuilt me"</h3>
+          <p class="ps-card-excerpt">Grief doesn't come in stages like the textbooks say. It comes in waves — sometimes a ripple, sometimes a tsunami at 2am on a Tuesday. I learned that grief is just love with nowhere to go. And I learned to redirect it…</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#e27b5d,#c44b6e)">NK</div>
+              <div>
+                <p class="ps-author-name">Nadia K.</p>
+                <p class="ps-author-detail">London · 11 min read</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>213</span></button>
+              <button class="ps-comment-btn" onclick="openComments('s2')"><i data-lucide="message-circle"></i><span>34</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story Card 3 -->
+        <article class="ps-card" data-category="stress" data-id="s3">
+          <div class="ps-card-top">
+            <span class="ps-chip stress">Stress & Burnout</span>
+            <button class="ps-bookmark" onclick="toggleBookmark(this)" aria-label="Bookmark">
+              <i data-lucide="bookmark"></i>
+            </button>
+          </div>
+          <h3 class="ps-card-title">"I burned out at 27 and it saved my life"</h3>
+          <p class="ps-card-excerpt">I was a senior engineer, pulling 14-hour days, proud of my productivity. Then one morning I sat in my car in the parking lot for 45 minutes unable to open the door. My body just… refused. That was the beginning…</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#7bc67e,#2e8b57)">RV</div>
+              <div>
+                <p class="ps-author-name">Rohan V.</p>
+                <p class="ps-author-detail">Hyderabad · 9 min read</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>156</span></button>
+              <button class="ps-comment-btn" onclick="openComments('s3')"><i data-lucide="message-circle"></i><span>28</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story Card 4 -->
+        <article class="ps-card" data-category="loneliness" data-id="s4">
+          <div class="ps-card-top">
+            <span class="ps-chip loneliness">Loneliness</span>
+            <button class="ps-bookmark" onclick="toggleBookmark(this)" aria-label="Bookmark">
+              <i data-lucide="bookmark"></i>
+            </button>
+          </div>
+          <h3 class="ps-card-title">"I had 800 followers and not a single real conversation"</h3>
+          <p class="ps-card-excerpt">I moved to a new city full of excitement. Two years later, I'd never felt more invisible. My phone was full of notifications; my apartment was full of silence. What changed everything was something embarrassingly simple…</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#f5c842,#e07b20)">PL</div>
+              <div>
+                <p class="ps-author-name">Priya L.</p>
+                <p class="ps-author-detail">Delhi · 6 min read</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>98</span></button>
+              <button class="ps-comment-btn" onclick="openComments('s4')"><i data-lucide="message-circle"></i><span>19</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story Card 5 -->
+        <article class="ps-card" data-category="depression" data-id="s5">
+          <div class="ps-card-top">
+            <span class="ps-chip depression">Depression</span>
+            <button class="ps-bookmark" onclick="toggleBookmark(this)" aria-label="Bookmark">
+              <i data-lucide="bookmark"></i>
+            </button>
+          </div>
+          <h3 class="ps-card-title">"The day I asked for help was the bravest thing I've done"</h3>
+          <p class="ps-card-excerpt">I was a high-functioning depressive. I went to work, made jokes, seemed fine. Inside, I was running on empty for two years. The stigma in my family around mental health made asking for help feel like failure. Until I reframed what strength meant…</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#b069c4,#6b3fa0)">DM</div>
+              <div>
+                <p class="ps-author-name">Daniel M.</p>
+                <p class="ps-author-detail">Lagos · 10 min read</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>304</span></button>
+              <button class="ps-comment-btn" onclick="openComments('s5')"><i data-lucide="message-circle"></i><span>51</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Story Card 6 -->
+        <article class="ps-card" data-category="trauma" data-id="s6">
+          <div class="ps-card-top">
+            <span class="ps-chip trauma">Trauma</span>
+            <button class="ps-bookmark" onclick="toggleBookmark(this)" aria-label="Bookmark">
+              <i data-lucide="bookmark"></i>
+            </button>
+          </div>
+          <h3 class="ps-card-title">"Therapy felt like admitting defeat — until it didn't"</h3>
+          <p class="ps-card-excerpt">I'd been carrying the weight of a difficult childhood for 30 years. I'd built walls so thick I thought they were my personality. My therapist asked me one question in the first session that shattered everything I thought I knew about myself…</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#60adf5,#1a5fa8)">YT</div>
+              <div>
+                <p class="ps-author-name">Yuki T.</p>
+                <p class="ps-author-detail">Tokyo · 13 min read</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>187</span></button>
+              <button class="ps-comment-btn" onclick="openComments('s6')"><i data-lucide="message-circle"></i><span>42</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /#storiesGrid -->
+
+      <!-- Empty state (hidden by default) -->
+      <div class="ps-empty" id="emptyState" style="display:none">
+        <i data-lucide="search-x"></i>
+        <p>No stories found for that filter.</p>
+        <button class="ps-tag active" onclick="resetFilter()">Show all stories</button>
+      </div>
+
+      <div class="ps-load-more">
+        <button class="ps-loadmore-btn" onclick="loadMore()">Load more stories</button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= AFFIRMATION BANNER ================= -->
+  <section class="ps-affirmation">
+    <div class="ps-affirmation-inner">
+      <div class="ps-affirmation-icon"><i data-lucide="sparkles"></i></div>
+      <p id="affirmationText" class="ps-affirmation-text">"Asking for help is not giving up — it is refusing to give up."</p>
+      <button class="ps-affirmation-btn" onclick="nextAffirmation()">
+        <i data-lucide="refresh-cw"></i> New thought
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ================= POST STORY MODAL ================= -->
+  <div class="ps-modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="ps-modal" id="storyModal">
+
+      <div class="ps-modal-header">
+        <div>
+          <h2>Share Your Story</h2>
+          <p>Your words might be exactly what someone needs today.</p>
+        </div>
+        <button class="ps-modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+      </div>
+
+      <!-- Step indicators -->
+      <div class="ps-steps">
+        <div class="ps-step-dot active" id="dot1">1</div>
+        <div class="ps-step-line"></div>
+        <div class="ps-step-dot" id="dot2">2</div>
+        <div class="ps-step-line"></div>
+        <div class="ps-step-dot" id="dot3">3</div>
+      </div>
+
+      <!-- Step 1: About you -->
+      <div class="ps-step-panel" id="step1">
+        <h3 class="ps-step-title">About you</h3>
+        <div class="ps-form-row">
+          <div class="ps-form-group">
+            <label>Your name <span class="ps-optional">(or stay anonymous)</span></label>
+            <input type="text" id="authorName" placeholder="e.g. Priya S. or Anonymous">
+          </div>
+          <div class="ps-form-group">
+            <label>Your city</label>
+            <input type="text" id="authorCity" placeholder="e.g. Chennai">
+          </div>
+        </div>
+        <div class="ps-form-group">
+          <label>What's your story about?</label>
+          <div class="ps-chip-select" id="categorySelect">
+            <button class="ps-chip-opt" data-val="depression">Depression</button>
+            <button class="ps-chip-opt" data-val="anxiety">Anxiety</button>
+            <button class="ps-chip-opt" data-val="grief">Grief & Loss</button>
+            <button class="ps-chip-opt" data-val="stress">Stress & Burnout</button>
+            <button class="ps-chip-opt" data-val="loneliness">Loneliness</button>
+            <button class="ps-chip-opt" data-val="trauma">Trauma</button>
+            <button class="ps-chip-opt" data-val="recovery">Recovery</button>
+          </div>
+        </div>
+        <button class="ps-next-btn" onclick="goStep(2)">Continue <i data-lucide="arrow-right"></i></button>
+      </div>
+
+      <!-- Step 2: Your story -->
+      <div class="ps-step-panel" id="step2" style="display:none">
+        <h3 class="ps-step-title">Your story</h3>
+        <div class="ps-form-group">
+          <label>Give your story a title</label>
+          <input type="text" id="storyTitle" placeholder="e.g. "The day I stopped pretending"">
+        </div>
+        <div class="ps-form-group">
+          <label>Tell your story <span class="ps-char-count" id="charCount">0 / 1500</span></label>
+          <textarea id="storyBody" rows="8" placeholder="Write openly, honestly, and at your own pace. There is no wrong way to tell your story." oninput="updateCharCount()"></textarea>
+        </div>
+        <div class="ps-step-nav">
+          <button class="ps-back-btn" onclick="goStep(1)"><i data-lucide="arrow-left"></i> Back</button>
+          <button class="ps-next-btn" onclick="goStep(3)">Continue <i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Step 3: Review & post -->
+      <div class="ps-step-panel" id="step3" style="display:none">
+        <h3 class="ps-step-title">Review & publish</h3>
+        <div class="ps-preview-card" id="storyPreview"></div>
+        <div class="ps-form-group" style="margin-top:20px">
+          <label class="ps-checkbox-label">
+            <input type="checkbox" id="agreeCheck">
+            <span>I understand this story will be visible to the MindSync community and I'm sharing it voluntarily.</span>
+          </label>
+        </div>
+        <div class="ps-step-nav">
+          <button class="ps-back-btn" onclick="goStep(2)"><i data-lucide="arrow-left"></i> Back</button>
+          <button class="ps-submit-btn" onclick="submitStory()">
+            <i data-lucide="send"></i> Publish My Story
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= COMMENTS DRAWER ================= -->
+  <div class="ps-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+  <div class="ps-drawer" id="commentsDrawer">
+    <div class="ps-drawer-header">
+      <h3>Responses</h3>
+      <button onclick="closeDrawer()"><i data-lucide="x"></i></button>
+    </div>
+    <div class="ps-drawer-comments" id="drawerComments"></div>
+    <div class="ps-drawer-input">
+      <input type="text" id="commentInput" placeholder="Send a kind word…">
+      <button onclick="postComment()"><i data-lucide="send"></i></button>
+    </div>
+  </div>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>🧠 MindSync</h3>
+        <p>A quiet space to reflect, understand, and grow emotionally.</p>
+        <div class="social-icons">
+          <a href="https://instagram.com" target="_blank"><i data-lucide="instagram"></i></a>
+          <a href="https://facebook.com" target="_blank"><i data-lucide="facebook"></i></a>
+          <a href="https://twitter.com" target="_blank"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#">Home</a><a href="#">Features</a><a href="#">How It Works</a>
+      </div>
+      <div class="footer-column">
+        <h4>Account</h4>
+        <a href="#">Login</a><a href="#">Sign Up</a><a href="#">Dashboard</a>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <a href="#">Help Center</a><a href="#">Privacy Policy</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 MindSync. All rights reserved.</div>
+  </footer>
+
+
+  <script>
+    lucide.createIcons();
+
+    /* ===== AFFIRMATIONS ===== */
+    const affirmations = [
+      '"Asking for help is not giving up — it is refusing to give up."',
+      '"You don\'t have to be positive all the time. It\'s perfectly okay to feel sad, angry, or anxious."',
+      '"Healing is not linear. Every step forward counts, even the small ones."',
+      '"Your story isn\'t over yet."',
+      '"It\'s okay to not be okay. What matters is that you keep going."',
+      '"Vulnerability is not weakness. It is our greatest measure of courage."',
+      '"You survived every difficult day so far. That is strength."',
+      '"There is no shame in starting over — again and again and again."',
+    ];
+    let affIdx = 0;
+    function nextAffirmation() {
+      affIdx = (affIdx + 1) % affirmations.length;
+      const el = document.getElementById('affirmationText');
+      el.style.opacity = 0;
+      setTimeout(() => { el.textContent = affirmations[affIdx]; el.style.opacity = 1; }, 200);
+    }
+
+    /* ===== FILTER ===== */
+    document.querySelectorAll('.ps-tag').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ps-tag').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterStories(btn.dataset.filter);
+      });
+    });
+
+    function filterStories(cat) {
+      const cards = document.querySelectorAll('.ps-card');
+      let visible = 0;
+      cards.forEach(c => {
+        const show = cat === 'all' || c.dataset.category === cat;
+        c.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('emptyState').style.display = visible === 0 ? 'flex' : 'none';
+    }
+
+    function resetFilter() {
+      document.querySelectorAll('.ps-tag').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-filter="all"]').classList.add('active');
+      filterStories('all');
+    }
+
+    /* ===== SEARCH ===== */
+    document.getElementById('storySearch').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.ps-card').forEach(c => {
+        const text = c.innerText.toLowerCase();
+        const show = text.includes(q);
+        c.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('emptyState').style.display = visible === 0 ? 'flex' : 'none';
+    });
+
+    /* ===== HEART / LIKE / BOOKMARK ===== */
+    function toggleHeart(btn) {
+      btn.classList.toggle('liked');
+      const span = btn.querySelector('span');
+      const count = parseInt(span.textContent.replace(/[^0-9]/g, '')) || 1200;
+      span.textContent = btn.classList.contains('liked') ? (count + 1) + '' : count + '';
+    }
+
+    function toggleLike(btn) {
+      btn.classList.toggle('liked');
+      const span = btn.querySelector('span');
+      const n = parseInt(span.textContent);
+      span.textContent = btn.classList.contains('liked') ? n + 1 : n - 1;
+    }
+
+    function toggleBookmark(btn) {
+      btn.classList.toggle('bookmarked');
+    }
+
+    /* ===== MODAL ===== */
+    let selectedCategory = '';
+
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOutside(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+
+    document.getElementById('categorySelect').querySelectorAll('.ps-chip-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ps-chip-opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedCategory = btn.dataset.val;
+      });
+    });
+
+    function goStep(n) {
+      [1,2,3].forEach(i => {
+        document.getElementById('step'+i).style.display = i === n ? 'block' : 'none';
+        const dot = document.getElementById('dot'+i);
+        dot.classList.toggle('active', i <= n);
+        dot.classList.toggle('done', i < n);
+      });
+      if (n === 3) buildPreview();
+      lucide.createIcons();
+    }
+
+    function updateCharCount() {
+      const len = document.getElementById('storyBody').value.length;
+      document.getElementById('charCount').textContent = len + ' / 1500';
+    }
+
+    function buildPreview() {
+      const name = document.getElementById('authorName').value || 'Anonymous';
+      const city = document.getElementById('authorCity').value || '';
+      const title = document.getElementById('storyTitle').value || 'Untitled';
+      const body = document.getElementById('storyBody').value || '';
+      const cat = selectedCategory || 'recovery';
+      const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('storyPreview').innerHTML = `
+        <span class="ps-chip ${cat}">${cat.charAt(0).toUpperCase()+cat.slice(1)}</span>
+        <h3 style="margin:14px 0 10px;font-size:1.15rem;color:#1e1e2f">"${title}"</h3>
+        <p style="font-size:0.92rem;color:#555;line-height:1.7">${body.slice(0,200)}${body.length>200?'…':''}</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
+          <div class="ps-avatar" style="background:linear-gradient(135deg,#8e6bff,#c36bc4)">${initials||'?'}</div>
+          <div>
+            <p class="ps-author-name">${name}</p>
+            <p class="ps-author-detail">${city}</p>
+          </div>
+        </div>`;
+    }
+
+    function submitStory() {
+      if (!document.getElementById('agreeCheck').checked) {
+        alert('Please tick the checkbox to continue.');
+        return;
+      }
+      const name = document.getElementById('authorName').value || 'Anonymous';
+      const city = document.getElementById('authorCity').value || '';
+      const title = document.getElementById('storyTitle').value || 'Untitled';
+      const body = document.getElementById('storyBody').value;
+      const cat = selectedCategory || 'recovery';
+      if (!body.trim()) { alert('Please write your story first.'); return; }
+
+      const stories = JSON.parse(localStorage.getItem('ps_stories') || '[]');
+      const id = 'u' + Date.now();
+      stories.unshift({ id, name, city, title, body, cat, likes: 0, ts: Date.now() });
+      localStorage.setItem('ps_stories', JSON.stringify(stories));
+
+      // Update stat counter
+      const statEl = document.getElementById('stat-stories');
+      statEl.textContent = parseInt(statEl.textContent) + 1;
+
+      closeModal();
+      renderUserStories();
+      resetForm();
+
+      // Success toast
+      showToast('Your story is live. Thank you for your courage. 💜');
+    }
+
+    function resetForm() {
+      ['authorName','authorCity','storyTitle','storyBody'].forEach(id => document.getElementById(id).value = '');
+      document.querySelectorAll('.ps-chip-opt').forEach(b => b.classList.remove('selected'));
+      document.getElementById('agreeCheck').checked = false;
+      selectedCategory = '';
+      goStep(1);
+    }
+
+    function renderUserStories() {
+      const stories = JSON.parse(localStorage.getItem('ps_stories') || '[]');
+      const grid = document.getElementById('storiesGrid');
+      document.querySelectorAll('.ps-card.user-card').forEach(c => c.remove());
+      stories.forEach(s => {
+        const initials = s.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) || '?';
+        const el = document.createElement('article');
+        el.className = 'ps-card user-card';
+        el.dataset.category = s.cat;
+        el.dataset.id = s.id;
+        el.innerHTML = `
+          <div class="ps-card-top">
+            <span class="ps-chip ${s.cat}">${s.cat.charAt(0).toUpperCase()+s.cat.slice(1)}</span>
+            <span class="ps-new-badge">New</span>
+          </div>
+          <h3 class="ps-card-title">"${s.title}"</h3>
+          <p class="ps-card-excerpt">${s.body.slice(0,160)}${s.body.length>160?'…':''}</p>
+          <div class="ps-card-footer">
+            <div class="ps-author-row">
+              <div class="ps-avatar" style="background:linear-gradient(135deg,#8e6bff,#c36bc4)">${initials}</div>
+              <div>
+                <p class="ps-author-name">${s.name}</p>
+                <p class="ps-author-detail">${s.city || 'Community member'}</p>
+              </div>
+            </div>
+            <div class="ps-card-actions">
+              <button class="ps-like" onclick="toggleLike(this)"><i data-lucide="heart"></i><span>${s.likes}</span></button>
+            </div>
+          </div>`;
+        grid.prepend(el);
+        lucide.createIcons();
+      });
+    }
+
+    /* ===== COMMENTS DRAWER ===== */
+    const defaultComments = {
+      s1: [{author:'Meera', text:'This resonated so deeply. Thank you for sharing.'}, {author:'James', text:'Panic attacks are so misunderstood. You described it perfectly.'}],
+      s2: [{author:'Aisha', text:'Grief is love with nowhere to go — I needed to hear this.'}, {author:'Thomas', text:'Beautifully written. Sending you warmth.'}],
+      s3: [{author:'Riya', text:'I burned out too. This is exactly how it feels.'}, {author:'Sana', text:'Your bravery in writing this is inspiring.'}],
+      s4: [{author:'Dev', text:'Social media loneliness is so real and so undertalked.'}],
+      s5: [{author:'Carmen', text:'High-functioning depression is exhausting. You\'re not alone.'}, {author:'Lena', text:'You articulated what I couldn\'t say for years.'}],
+      s6: [{author:'Mia', text:'That one question a therapist asks that rewires everything… yes.'}, {author:'Omar', text:'It takes so much courage to start therapy. Proud of you.'}],
+    };
+
+    let activeStoryId = null;
+
+    function openComments(id) {
+      activeStoryId = id;
+      const stored = JSON.parse(localStorage.getItem('ps_comments_'+id) || 'null');
+      const comments = stored || defaultComments[id] || [];
+      const container = document.getElementById('drawerComments');
+      container.innerHTML = comments.map(c => `
+        <div class="ps-comment">
+          <div class="ps-avatar ps-avatar-sm" style="background:linear-gradient(135deg,#8e6bff,#b069c4)">${c.author[0]}</div>
+          <div class="ps-comment-body">
+            <p class="ps-comment-author">${c.author}</p>
+            <p class="ps-comment-text">${c.text}</p>
+          </div>
+        </div>`).join('');
+      document.getElementById('drawerOverlay').classList.add('open');
+      document.getElementById('commentsDrawer').classList.add('open');
+      lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerOverlay').classList.remove('open');
+      document.getElementById('commentsDrawer').classList.remove('open');
+    }
+
+    function postComment() {
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const stored = JSON.parse(localStorage.getItem('ps_comments_'+activeStoryId) || 'null');
+      const comments = stored || defaultComments[activeStoryId] || [];
+      comments.push({ author: 'You', text });
+      localStorage.setItem('ps_comments_'+activeStoryId, JSON.stringify(comments));
+      input.value = '';
+      openComments(activeStoryId);
+    }
+
+    /* ===== LOAD MORE (fake) ===== */
+    function loadMore() {
+      const btn = document.querySelector('.ps-loadmore-btn');
+      btn.textContent = 'Loading…';
+      setTimeout(() => { btn.textContent = 'No more stories right now'; btn.disabled = true; }, 1200);
+    }
+
+    function openFeatured() {
+      showToast('Full story coming soon — or share your own! 💜');
+    }
+
+    /* ===== TOAST ===== */
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'ps-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.classList.add('show'), 50);
+      setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3500);
+    }
+
+    /* ===== INIT ===== */
+    renderUserStories();
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

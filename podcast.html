@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Podcasts — MindMend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="podcast.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-mark">M</span>
+    <span class="logo-text">MindMend</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="journal.html">Journal</a>
+    <a href="quiz.html">Mood Quiz</a>
+    <a href="podcasts.html" class="active">Podcasts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="pod-hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Curated for healing</span>
+    <h1 class="hero-title">Voices that <em>get it.</em></h1>
+    <p class="hero-sub">Real conversations about anxiety, depression, relationships, trauma, and the everyday work of staying okay. No toxic positivity. No performance. Just people being honest.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">30+</span><span class="hstat-l">Podcasts</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">6</span><span class="hstat-l">Categories</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">Free</span><span class="hstat-l">All content</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FILTER BAR ══════════ -->
+<div class="filter-bar" id="filter-bar">
+  <div class="filter-inner">
+    <button class="cat-btn active" data-cat="all">All</button>
+    <button class="cat-btn" data-cat="anxiety">😰 Anxiety</button>
+    <button class="cat-btn" data-cat="depression">🌧️ Depression</button>
+    <button class="cat-btn" data-cat="mindfulness">🧘 Mindfulness</button>
+    <button class="cat-btn" data-cat="relationships">💛 Relationships</button>
+    <button class="cat-btn" data-cat="trauma">🛡️ Trauma & Healing</button>
+    <button class="cat-btn" data-cat="selfcare">🌱 Self-Care</button>
+  </div>
+</div>
+
+<!-- ══════════ FEATURED PODCAST ══════════ -->
+<section class="featured-section" id="featured-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Editor's pick</div>
+    <div class="featured-card" id="featured-card">
+      <!-- injected -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PODCAST GRID ══════════ -->
+<section class="grid-section" id="grid-section">
+  <div class="section-inner">
+    <div class="grid-header">
+      <h2 class="grid-title" id="grid-title">All Podcasts</h2>
+      <div class="grid-count" id="grid-count"></div>
+    </div>
+    <div class="pod-grid" id="pod-grid">
+      <!-- injected -->
+    </div>
+    <div class="grid-empty hidden" id="grid-empty">
+      <div class="empty-icon">🎧</div>
+      <p>No podcasts in this category yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STICKY PLAYER ══════════ -->
+<div class="player-bar hidden" id="player-bar">
+  <div class="player-inner">
+    <div class="player-info">
+      <div class="player-art" id="player-art"></div>
+      <div class="player-meta">
+        <div class="player-name" id="player-name">—</div>
+        <div class="player-show" id="player-show">—</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <div class="player-wave" aria-hidden="true">
+        <div class="wave-bar" style="--h:0.4"></div>
+        <div class="wave-bar" style="--h:0.7"></div>
+        <div class="wave-bar" style="--h:1.0"></div>
+        <div class="wave-bar" style="--h:0.6"></div>
+        <div class="wave-bar" style="--h:0.9"></div>
+        <div class="wave-bar" style="--h:0.5"></div>
+        <div class="wave-bar" style="--h:0.8"></div>
+        <div class="wave-bar" style="--h:0.3"></div>
+      </div>
+      <span class="player-playing">Now listening</span>
+    </div>
+    <div class="player-actions">
+      <a class="player-open-link" id="player-open-link" href="#" target="_blank" rel="noopener">Open →</a>
+      <button class="player-close" id="player-close" title="Close player">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+    /* ═══════════════════════════════════════════════
+   PODCASTS.JS — MindMend
+   Real mental health podcasts, category filter,
+   sticky player bar simulation
+═══════════════════════════════════════════════ */
+
+// ══════════════════════════════════════════════
+// PODCAST DATABASE — Real shows, real links
+// ══════════════════════════════════════════════
+const PODCASTS = [
+  // ── ANXIETY ──────────────────────────────────
+  {
+    id: 1,
+    name: "Anxiety Coaches Podcast",
+    host: "Gina Ryan",
+    emoji: "🌊",
+    bg: "linear-gradient(135deg,#1e3a5f,#2d4f8a)",
+    categories: ["anxiety"],
+    desc: "Weekly episodes tackling anxiety, panic, and stress with actionable coaching techniques. Over 700 episodes and counting.",
+    tags: ["Panic attacks", "CBT", "Coaching"],
+    url: "https://www.spreaker.com/show/the-anxiety-coaches-podcast",
+    featured: false
+  },
+  {
+    id: 2,
+    name: "The Anxious Truth",
+    host: "Drew Linsalata",
+    emoji: "💙",
+    bg: "linear-gradient(135deg,#1a2e5a,#2e4070)",
+    categories: ["anxiety"],
+    desc: "An anxiety recovery podcast that tackles anxiety disorder, panic disorder, agoraphobia, and OCD with honest, no-nonsense talk.",
+    tags: ["Panic disorder", "OCD", "Recovery"],
+    url: "https://podcasts.apple.com/us/podcast/the-anxious-truth-a-panic-anxiety-recovery-podcast/id1474608746",
+    featured: false
+  },
+  {
+    id: 3,
+    name: "Feel Better, Live More",
+    host: "Dr. Rangan Chatterjee",
+    emoji: "🌿",
+    bg: "linear-gradient(135deg,#1a3a2e,#2e5a44)",
+    categories: ["anxiety", "selfcare"],
+    desc: "One of the UK's leading doctors explores how small changes in mindset, movement, and lifestyle reduce stress and improve wellbeing.",
+    tags: ["Lifestyle", "Health", "Mindset"],
+    url: "https://drchatterjee.com/podcast/",
+    featured: true
+  },
+  {
+    id: 4,
+    name: "Panic Free TV",
+    host: "Nick Wignall",
+    emoji: "🦋",
+    bg: "linear-gradient(135deg,#2a1f5a,#3d2e7a)",
+    categories: ["anxiety"],
+    desc: "Evidence-based guidance on anxiety and panic, focusing on acceptance and psychological flexibility rather than avoidance.",
+    tags: ["Acceptance", "ACT", "Panic"],
+    url: "https://nickwignall.com/podcast/",
+    featured: false
+  },
+
+  // ── DEPRESSION ────────────────────────────────
+  {
+    id: 5,
+    name: "The Hilarious World of Depression",
+    host: "John Moe",
+    emoji: "🎙️",
+    bg: "linear-gradient(135deg,#3a1f3a,#5a2e5a)",
+    categories: ["depression"],
+    desc: "Comedians and creative people talk frankly about their depression. Funny, human, deeply honest — not what you'd expect.",
+    tags: ["Humor", "Stories", "Comedy"],
+    url: "https://www.hilariousworld.org/",
+    featured: false
+  },
+  {
+    id: 6,
+    name: "The Depression Files",
+    host: "Al Levin",
+    emoji: "📁",
+    bg: "linear-gradient(135deg,#1a1a3a,#2e2e5a)",
+    categories: ["depression"],
+    desc: "Interviews with people living with depression — raw, real accounts that reduce stigma and make you feel less alone.",
+    tags: ["Stories", "Stigma", "Community"],
+    url: "https://www.thedepressionfiles.com/",
+    featured: false
+  },
+  {
+    id: 7,
+    name: "Terrible, Thanks for Asking",
+    host: "Nora McInerny",
+    emoji: "💜",
+    bg: "linear-gradient(135deg,#3a1f5a,#5a2e7a)",
+    categories: ["depression", "trauma"],
+    desc: "Honest conversations about grief, loss, and the darker parts of life. A rejection of toxic positivity that so many people need.",
+    tags: ["Grief", "Loss", "Honesty"],
+    url: "https://www.apmpodcasts.org/ttfa/",
+    featured: false
+  },
+  {
+    id: 8,
+    name: "Struggle Care",
+    host: "KC Davis",
+    emoji: "🏠",
+    bg: "linear-gradient(135deg,#1f2e3a,#2e4a5a)",
+    categories: ["depression", "selfcare"],
+    desc: "A therapist talks about surviving mental health struggles, rethinking 'self-care', and functioning when life is hard.",
+    tags: ["Functioning", "Survival", "Real talk"],
+    url: "https://domesticblisters.com/podcast/",
+    featured: false
+  },
+
+  // ── MINDFULNESS ───────────────────────────────
+  {
+    id: 9,
+    name: "Ten Percent Happier",
+    host: "Dan Harris",
+    emoji: "🧘",
+    bg: "linear-gradient(135deg,#1a3a3a,#2e5a5a)",
+    categories: ["mindfulness"],
+    desc: "A skeptic's guide to meditation. Dan Harris interviews the world's wisest meditation teachers with humor and zero BS.",
+    tags: ["Meditation", "Buddhism", "Science"],
+    url: "https://www.tenpercent.com/podcast",
+    featured: false
+  },
+  {
+    id: 10,
+    name: "The Mindfulness and Grief Podcast",
+    host: "Heather Stang",
+    emoji: "🕯️",
+    bg: "linear-gradient(135deg,#2a1a3a,#3a2a5a)",
+    categories: ["mindfulness", "trauma"],
+    desc: "Combines mindfulness practices with grief science to help people move through loss with presence rather than avoidance.",
+    tags: ["Grief", "Meditation", "Loss"],
+    url: "https://www.griefandmindfulness.com/mindfulness-and-grief-podcast/",
+    featured: false
+  },
+  {
+    id: 11,
+    name: "Untangle",
+    host: "Muse",
+    emoji: "🌀",
+    bg: "linear-gradient(135deg,#1a2a3a,#2a3a5a)",
+    categories: ["mindfulness"],
+    desc: "Conversations with scientists, meditators, and experts exploring how mindfulness practice transforms the mind and reduces stress.",
+    tags: ["Science", "Practice", "Wellbeing"],
+    url: "https://choosemuse.com/blog/category/podcast/",
+    featured: false
+  },
+  {
+    id: 12,
+    name: "The Daily Meditation Podcast",
+    host: "Mary Meckley",
+    emoji: "🌅",
+    bg: "linear-gradient(135deg,#2a1a2a,#3a2a3a)",
+    categories: ["mindfulness"],
+    desc: "Short guided meditations for each day — 5 to 10 minutes. Perfect to open your day before the noise begins.",
+    tags: ["Daily practice", "Guided", "Short"],
+    url: "https://podcasts.apple.com/us/podcast/the-daily-meditation-podcast/id891990724",
+    featured: false
+  },
+
+  // ── RELATIONSHIPS ──────────────────────────────
+  {
+    id: 13,
+    name: "Where Should We Begin?",
+    host: "Esther Perel",
+    emoji: "💛",
+    bg: "linear-gradient(135deg,#3a2a1a,#5a3a2a)",
+    categories: ["relationships"],
+    desc: "Acclaimed therapist Esther Perel records real couples therapy sessions. Raw, intimate, and one of the best podcasts ever made.",
+    tags: ["Couples", "Therapy sessions", "Intimacy"],
+    url: "https://www.estherperel.com/podcast",
+    featured: false
+  },
+  {
+    id: 14,
+    name: "Relationship Advice",
+    host: "Chase & Sarah Kosterlitz",
+    emoji: "💬",
+    bg: "linear-gradient(135deg,#2a1a3a,#3a2a4a)",
+    categories: ["relationships"],
+    desc: "Practical advice on communication, conflict, and building healthy relationships — accessible and honest without jargon.",
+    tags: ["Communication", "Conflict", "Practical"],
+    url: "https://podcasts.apple.com/us/podcast/relationship-advice/id1214628568",
+    featured: false
+  },
+  {
+    id: 15,
+    name: "The Attachment Theory in Practice Podcast",
+    host: "Thais Gibson",
+    emoji: "🔗",
+    bg: "linear-gradient(135deg,#1a2a3a,#2a3a5a)",
+    categories: ["relationships", "trauma"],
+    desc: "How childhood attachment patterns shape adult relationships — and how to heal them. Rich, evidence-based deep dives.",
+    tags: ["Attachment", "Childhood", "Healing"],
+    url: "https://personaldevelopmentschool.com/podcast/",
+    featured: false
+  },
+  {
+    id: 16,
+    name: "Baggage Reclaim Sessions",
+    host: "Natalie Lue",
+    emoji: "🧳",
+    bg: "linear-gradient(135deg,#3a1a2a,#5a2a3a)",
+    categories: ["relationships", "selfcare"],
+    desc: "For people who love too hard, give too much, and lose themselves in relationships. No blame — just boundaries and healing.",
+    tags: ["Boundaries", "Codependency", "Self-worth"],
+    url: "https://www.baggagereclaim.co.uk/podcast/",
+    featured: false
+  },
+
+  // ── TRAUMA & HEALING ──────────────────────────
+  {
+    id: 17,
+    name: "Trauma Therapist Podcast",
+    host: "Guy Macpherson",
+    emoji: "🛡️",
+    bg: "linear-gradient(135deg,#2a1a1a,#4a2a2a)",
+    categories: ["trauma"],
+    desc: "Interviews with trauma therapists sharing the human side of healing — what works, what doesn't, and why trauma is not your fault.",
+    tags: ["PTSD", "Therapists", "Healing"],
+    url: "https://www.thetraumatherapistproject.com/",
+    featured: false
+  },
+  {
+    id: 18,
+    name: "Healing Trauma with Irene Lyon",
+    host: "Irene Lyon",
+    emoji: "🌱",
+    bg: "linear-gradient(135deg,#1a3a1a,#2a5a2a)",
+    categories: ["trauma"],
+    desc: "A somatic approach to healing trauma through the nervous system — movement, body awareness, and regulating the stress response.",
+    tags: ["Somatic", "Nervous system", "Body-based"],
+    url: "https://irenelyon.com/podcast/",
+    featured: false
+  },
+  {
+    id: 19,
+    name: "We Can Do Hard Things",
+    host: "Glennon Doyle & Abby Wambach",
+    emoji: "💪",
+    bg: "linear-gradient(135deg,#3a1a3a,#5a2a5a)",
+    categories: ["trauma", "selfcare"],
+    desc: "Honest conversations about the hardest parts of being human — addiction, identity, mental health, and what it means to survive.",
+    tags: ["Survival", "Identity", "Honest"],
+    url: "https://momastery.com/blog/we-can-do-hard-things/",
+    featured: false
+  },
+  {
+    id: 20,
+    name: "The Trauma Informed Lens",
+    host: "Dr. Nadia Bouchard",
+    emoji: "🔭",
+    bg: "linear-gradient(135deg,#1a1a3a,#2a2a5a)",
+    categories: ["trauma"],
+    desc: "Education on trauma through a compassionate, non-pathologizing lens — understanding how trauma shapes behavior and how healing happens.",
+    tags: ["Education", "Compassion", "Behavior"],
+    url: "https://podcasts.apple.com/us/podcast/the-trauma-informed-lens/id1538600703",
+    featured: false
+  },
+
+  // ── SELF-CARE ────────────────────────────────
+  {
+    id: 21,
+    name: "The Self-Compassion Project",
+    host: "Dr. Kristin Neff",
+    emoji: "💕",
+    bg: "linear-gradient(135deg,#3a2a1a,#5a3a2a)",
+    categories: ["selfcare"],
+    desc: "The world's leading self-compassion researcher shares practices and science for treating yourself with the kindness you'd give a friend.",
+    tags: ["Self-compassion", "Research", "Practices"],
+    url: "https://self-compassion.org/",
+    featured: false
+  },
+  {
+    id: 22,
+    name: "The Self-Love Fix",
+    host: "Beatrice Kamau",
+    emoji: "✨",
+    bg: "linear-gradient(135deg,#3a1a2a,#5a2a4a)",
+    categories: ["selfcare"],
+    desc: "How to stop people-pleasing and start putting yourself first. Practical, direct, and deeply needed for perfectionists and givers.",
+    tags: ["People-pleasing", "Boundaries", "Self-worth"],
+    url: "https://podcasts.apple.com/us/podcast/the-self-love-fix/id1500671568",
+    featured: false
+  },
+  {
+    id: 23,
+    name: "The Burnout Recovery Podcast",
+    host: "Emma Donovan",
+    emoji: "🔋",
+    bg: "linear-gradient(135deg,#1a2a1a,#2a4a2a)",
+    categories: ["selfcare", "anxiety"],
+    desc: "For the exhausted, overextended, and people who've been running on empty too long. Real recovery strategies for burnout.",
+    tags: ["Burnout", "Rest", "Recovery"],
+    url: "https://podcasts.apple.com/gb/podcast/the-burnout-recovery-podcast/id1673186095",
+    featured: false
+  },
+  {
+    id: 24,
+    name: "Unlocking Us",
+    host: "Brené Brown",
+    emoji: "🗝️",
+    bg: "linear-gradient(135deg,#2a1a3a,#4a2a5a)",
+    categories: ["selfcare", "relationships"],
+    desc: "Research professor and bestselling author explores vulnerability, courage, shame, and empathy in honest conversations.",
+    tags: ["Vulnerability", "Shame", "Courage"],
+    url: "https://brenebrown.com/podcast-show/unlocking-us/",
+    featured: false
+  },
+  {
+    id: 25,
+    name: "The Good Life Project",
+    host: "Jonathan Fields",
+    emoji: "🌟",
+    bg: "linear-gradient(135deg,#2a2a1a,#3a3a2a)",
+    categories: ["selfcare", "mindfulness"],
+    desc: "Conversations about building a meaningful, purposeful, and fulfilled life — wide-ranging guests, deeply human topics.",
+    tags: ["Meaning", "Purpose", "Fulfillment"],
+    url: "https://www.goodlifeproject.com/radio/",
+    featured: false
+  },
+  {
+    id: 26,
+    name: "Mental Health Happy Hour",
+    host: "Paul Gilmartin",
+    emoji: "🎤",
+    bg: "linear-gradient(135deg,#1f1a3a,#2e2a5a)",
+    categories: ["depression", "anxiety", "selfcare"],
+    desc: "Comedian Paul Gilmartin interviews people about their mental health struggles with radical honesty and zero shame.",
+    tags: ["Humor", "Honesty", "Stigma-free"],
+    url: "https://mentalpod.com/",
+    featured: false
+  },
+  {
+    id: 27,
+    name: "The Body Image Podcast",
+    host: "Megan Jayne Crabbe",
+    emoji: "🪞",
+    bg: "linear-gradient(135deg,#3a1a3a,#5a2a5a)",
+    categories: ["selfcare"],
+    desc: "Conversations about body image, diet culture, and reclaiming your relationship with your body and self-worth.",
+    tags: ["Body image", "Self-worth", "Diet culture"],
+    url: "https://podcasts.apple.com/gb/podcast/the-body-image-podcast/id1493501048",
+    featured: false
+  },
+  {
+    id: 28,
+    name: "Therapy for Black Girls",
+    host: "Dr. Joy Harden Bradford",
+    emoji: "🌺",
+    bg: "linear-gradient(135deg,#3a1a2a,#5a2a3a)",
+    categories: ["depression", "relationships", "selfcare"],
+    desc: "Mental health and personal development for Black women — culturally informed, warm, and deeply necessary.",
+    tags: ["Cultural", "Black women", "Therapy"],
+    url: "https://therapyforblackgirls.com/podcast",
+    featured: false
+  },
+  {
+    id: 29,
+    name: "iCare: Mental Health Podcast (India)",
+    host: "iCall, TISS Mumbai",
+    emoji: "🇮🇳",
+    bg: "linear-gradient(135deg,#1a2a3a,#2a3a5a)",
+    categories: ["anxiety", "depression", "selfcare"],
+    desc: "India-specific mental health conversations covering stress, relationships, career pressure, and accessing support. By TISS Mumbai.",
+    tags: ["India", "Hindi/English", "Cultural"],
+    url: "https://icallhelpline.org/",
+    featured: false
+  },
+  {
+    id: 30,
+    name: "Shrinking It Down",
+    host: "Harvard Medical School",
+    emoji: "🎓",
+    bg: "linear-gradient(135deg,#1a1a3a,#2a2a5a)",
+    categories: ["anxiety", "depression", "mindfulness"],
+    desc: "Harvard psychiatrists explain the science behind mental health — digestible, evidence-based, and myth-busting.",
+    tags: ["Science", "Harvard", "Evidence-based"],
+    url: "https://www.chgeharvard.org/shrinking-it-down",
+    featured: false
+  }
+];
+
+// Featured podcast (override)
+const FEATURED_ID = 3; // Feel Better, Live More
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let activeCategory = 'all';
+let nowPlaying = null;
+
+// DOM
+const featuredCard = document.getElementById('featured-card');
+const podGrid      = document.getElementById('pod-grid');
+const gridTitle    = document.getElementById('grid-title');
+const gridCount    = document.getElementById('grid-count');
+const gridEmpty    = document.getElementById('grid-empty');
+const catBtns      = document.querySelectorAll('.cat-btn');
+const playerBar    = document.getElementById('player-bar');
+const playerArt    = document.getElementById('player-art');
+const playerName   = document.getElementById('player-name');
+const playerShow   = document.getElementById('player-show');
+const playerLink   = document.getElementById('player-open-link');
+const playerClose  = document.getElementById('player-close');
+
+// ── INIT ──
+function init() {
+  renderFeatured();
+  renderGrid();
+}
+
+// ── FEATURED ──
+function renderFeatured() {
+  const pod = PODCASTS.find(p => p.id === FEATURED_ID);
+  if (!pod) return;
+
+  featuredCard.innerHTML = `
+    <div class="featured-art" style="background:${pod.bg}">${pod.emoji}</div>
+    <div class="featured-body">
+      <div class="featured-tag">${getCatLabel(pod.categories[0])}</div>
+      <div class="featured-title">${pod.name}</div>
+      <div class="featured-host">By ${pod.host}</div>
+      <div class="featured-desc">${pod.desc}</div>
+      <a class="featured-listen" href="${pod.url}" target="_blank" rel="noopener" data-id="${pod.id}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Listen now
+      </a>
+    </div>
+  `;
+
+  featuredCard.querySelector('.featured-listen').addEventListener('click', (e) => {
+    e.preventDefault();
+    playPodcast(pod);
+    window.open(pod.url, '_blank', 'noopener');
+  });
+}
+
+// ── GRID ──
+function renderGrid() {
+  const filtered = activeCategory === 'all'
+    ? PODCASTS
+    : PODCASTS.filter(p => p.categories.includes(activeCategory));
+
+  // Update title
+  const catLabels = {
+    all: 'All Podcasts',
+    anxiety: '😰 Anxiety',
+    depression: '🌧️ Depression',
+    mindfulness: '🧘 Mindfulness',
+    relationships: '💛 Relationships',
+    trauma: '🛡️ Trauma & Healing',
+    selfcare: '🌱 Self-Care'
+  };
+  gridTitle.textContent = catLabels[activeCategory] || 'All Podcasts';
+  gridCount.textContent = `${filtered.length} show${filtered.length !== 1 ? 's' : ''}`;
+
+  if (filtered.length === 0) {
+    podGrid.innerHTML = '';
+    gridEmpty.classList.remove('hidden');
+    return;
+  }
+  gridEmpty.classList.add('hidden');
+
+  podGrid.innerHTML = filtered.map(pod => `
+    <div class="pod-card" data-id="${pod.id}">
+      <div class="pod-card-top">
+        <div class="pod-art" style="background:${pod.bg}">${pod.emoji}</div>
+        <div class="pod-info">
+          <div class="pod-name">${pod.name}</div>
+          <div class="pod-host">${pod.host}</div>
+        </div>
+      </div>
+      <div class="pod-desc">${pod.desc}</div>
+      <div class="pod-footer">
+        <div class="pod-tags">
+          ${pod.tags.map(t => `<span class="pod-tag">${t}</span>`).join('')}
+        </div>
+        <a class="pod-listen-btn" href="${pod.url}" target="_blank" rel="noopener" data-id="${pod.id}">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Listen
+        </a>
+      </div>
+    </div>
+  `).join('');
+
+  // Attach click listeners
+  podGrid.querySelectorAll('.pod-listen-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = parseInt(btn.dataset.id);
+      const pod = PODCASTS.find(p => p.id === id);
+      if (pod) {
+        playPodcast(pod);
+        window.open(pod.url, '_blank', 'noopener');
+      }
+    });
+  });
+
+  // Card click (not the button)
+  podGrid.querySelectorAll('.pod-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.pod-listen-btn')) return;
+      const id = parseInt(card.dataset.id);
+      const pod = PODCASTS.find(p => p.id === id);
+      if (pod) {
+        playPodcast(pod);
+        window.open(pod.url, '_blank', 'noopener');
+      }
+    });
+  });
+}
+
+// ── CATEGORY FILTER ──
+catBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    catBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    renderGrid();
+    document.getElementById('grid-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ── PLAYER ──
+function playPodcast(pod) {
+  nowPlaying = pod;
+  playerArt.textContent = pod.emoji;
+  playerArt.style.background = pod.bg;
+  playerName.textContent = pod.name;
+  playerShow.textContent = `By ${pod.host}`;
+  playerLink.href = pod.url;
+  playerBar.classList.remove('hidden');
+  requestAnimationFrame(() => playerBar.classList.add('visible'));
+}
+
+playerClose.addEventListener('click', () => {
+  playerBar.classList.remove('visible');
+  setTimeout(() => playerBar.classList.add('hidden'), 400);
+  nowPlaying = null;
+});
+
+// ── HELPERS ──
+function getCatLabel(cat) {
+  const m = { anxiety:'Anxiety', depression:'Depression', mindfulness:'Mindfulness', relationships:'Relationships', trauma:'Trauma & Healing', selfcare:'Self-Care' };
+  return m[cat] || cat;
+}
+
+// ── START ──
+init();
+</script>
+</body>
+</html>

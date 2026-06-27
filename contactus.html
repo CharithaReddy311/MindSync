@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Contact Us — MindSync</title>
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="contactus.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="logo">🧠 Mind<span>Sync</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="journal.html">Journal</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="personalstories.html">Personal Stories</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="contactus.html" class="nav-active">Contact Us</a>
+      <div class="auth-buttons">
+        <a href="login.html" class="login-btn">Log In</a>
+        <a href="signup.html" class="signup-btn">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+  <section class="cu-hero">
+    <div class="cu-orb"></div>
+    <div class="cu-orb cu-orb2"></div>
+    <div class="cu-hero-inner">
+      <span class="cu-eyebrow">We're listening</span>
+      <h1 class="cu-hero-title">Say hello<span class="cu-dot">.</span></h1>
+      <p class="cu-hero-sub">Whether you have a question, a suggestion, a story to share with us, or just need to know someone is there — we read every message. Every single one.</p>
+      <div class="cu-response-badge">
+        <i data-lucide="clock"></i>
+        <span>We typically respond within <strong>24 hours</strong></span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= CONTACT CHANNELS ================= -->
+  <section class="cu-channels">
+    <div class="cu-container">
+      <div class="cu-channels-grid">
+
+        <div class="cu-channel-card" onclick="setTopic('General enquiry')">
+          <div class="cu-channel-icon" style="background:rgba(142,107,255,0.1);color:#8e6bff">
+            <i data-lucide="mail"></i>
+          </div>
+          <h3>Send a message</h3>
+          <p>For anything on your mind. Questions, feedback, feature requests, or just saying hi.</p>
+          <span class="cu-channel-action">Use the form below <i data-lucide="arrow-down"></i></span>
+        </div>
+
+        <div class="cu-channel-card">
+          <div class="cu-channel-icon" style="background:rgba(92,186,136,0.1);color:#3da86b">
+            <i data-lucide="life-buoy"></i>
+          </div>
+          <h3>Support</h3>
+          <p>Having trouble with the app, your account, or a feature? Our support team has you covered.</p>
+          <a href="mailto:support@mindsync.app" class="cu-channel-action">support@mindsync.app <i data-lucide="external-link"></i></a>
+        </div>
+
+        <div class="cu-channel-card">
+          <div class="cu-channel-icon" style="background:rgba(245,166,35,0.1);color:#c88000">
+            <i data-lucide="briefcase"></i>
+          </div>
+          <h3>Partnerships</h3>
+          <p>Clinics, mental health organisations, colleges — we're open to collaborations that help people.</p>
+          <a href="mailto:partners@mindsync.app" class="cu-channel-action">partners@mindsync.app <i data-lucide="external-link"></i></a>
+        </div>
+
+        <div class="cu-channel-card">
+          <div class="cu-channel-icon" style="background:rgba(224,91,127,0.1);color:#e05b7f">
+            <i data-lucide="alert-circle"></i>
+          </div>
+          <h3>Crisis support</h3>
+          <p>MindSync is not a crisis service. If you're in distress right now, please reach out to a professional.</p>
+          <a href="https://iCall.org" target="_blank" class="cu-channel-action cu-crisis">iCall India: 9152987821 <i data-lucide="external-link"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= MAIN CONTACT FORM + SIDEBAR ================= -->
+  <section class="cu-main">
+    <div class="cu-container">
+      <div class="cu-main-grid">
+
+        <!-- LEFT: FORM -->
+        <div class="cu-form-wrap">
+          <div class="cu-form-header">
+            <h2>Send us a message</h2>
+            <p>Fill in what you'd like to share and we'll get back to you.</p>
+          </div>
+
+          <!-- Topic chips -->
+          <div class="cu-topic-row" id="topicRow">
+            <p class="cu-topic-label">What's this about?</p>
+            <div class="cu-topic-chips">
+              <button class="cu-chip active" data-topic="General enquiry">General enquiry</button>
+              <button class="cu-chip" data-topic="Bug or issue">Bug or issue</button>
+              <button class="cu-chip" data-topic="Feature request">Feature request</button>
+              <button class="cu-chip" data-topic="Story submission">Story submission</button>
+              <button class="cu-chip" data-topic="Press & media">Press & media</button>
+              <button class="cu-chip" data-topic="Just saying hi 👋">Just saying hi 👋</button>
+            </div>
+          </div>
+
+          <div class="cu-form" id="contactForm">
+            <div class="cu-form-row">
+              <div class="cu-field">
+                <label for="cu-name">Your name</label>
+                <input type="text" id="cu-name" placeholder="Priya Sharma">
+              </div>
+              <div class="cu-field">
+                <label for="cu-email">Email address <span class="cu-required">*</span></label>
+                <input type="email" id="cu-email" placeholder="you@email.com">
+              </div>
+            </div>
+
+            <div class="cu-field">
+              <label for="cu-subject">Subject</label>
+              <input type="text" id="cu-subject" placeholder="What's on your mind?">
+            </div>
+
+            <div class="cu-field">
+              <label for="cu-message">Your message <span class="cu-required">*</span> <span class="cu-charcount" id="cuCharCount">0 / 1000</span></label>
+              <textarea id="cu-message" rows="6" placeholder="Write as much or as little as you'd like. There's no wrong way to say what you need to say." oninput="updateCuCount()"></textarea>
+            </div>
+
+            <!-- Mood selector — optional, fun touch -->
+            <div class="cu-mood-row">
+              <p class="cu-topic-label">How are you feeling right now? <span style="color:#bbb;font-weight:400">(optional)</span></p>
+              <div class="cu-moods">
+                <button class="cu-mood" data-mood="great" onclick="selectMood(this)" title="Great">😊</button>
+                <button class="cu-mood" data-mood="okay" onclick="selectMood(this)" title="Okay">😐</button>
+                <button class="cu-mood" data-mood="struggling" onclick="selectMood(this)" title="Struggling">😔</button>
+                <button class="cu-mood" data-mood="anxious" onclick="selectMood(this)" title="Anxious">😰</button>
+                <button class="cu-mood" data-mood="hopeful" onclick="selectMood(this)" title="Hopeful">🌱</button>
+              </div>
+              <p class="cu-mood-response" id="moodResponse"></p>
+            </div>
+
+            <button class="cu-submit-btn" onclick="submitForm()">
+              <i data-lucide="send"></i>
+              Send Message
+            </button>
+
+            <p class="cu-privacy-note"><i data-lucide="lock"></i> Your message is private and will only be seen by the MindSync team.</p>
+          </div>
+
+          <!-- Success state (hidden) -->
+          <div class="cu-success" id="formSuccess" style="display:none">
+            <div class="cu-success-icon">💜</div>
+            <h3>Message received.</h3>
+            <p>Thank you for reaching out. A real human on our team will read your message and get back to you within 24 hours.</p>
+            <button class="cu-another-btn" onclick="resetForm()">Send another message</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <div class="cu-sidebar">
+
+          <!-- Office hours -->
+          <div class="cu-sidebar-card">
+            <div class="cu-sidebar-icon"><i data-lucide="clock-4"></i></div>
+            <h4>Response hours</h4>
+            <div class="cu-hours">
+              <div class="cu-hour-row">
+                <span>Monday – Friday</span>
+                <span class="cu-hour-time">9am – 6pm IST</span>
+              </div>
+              <div class="cu-hour-row">
+                <span>Saturday</span>
+                <span class="cu-hour-time">10am – 2pm IST</span>
+              </div>
+              <div class="cu-hour-row">
+                <span>Sunday</span>
+                <span class="cu-hour-time cu-closed">Closed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div class="cu-sidebar-card">
+            <div class="cu-sidebar-icon"><i data-lucide="at-sign"></i></div>
+            <h4>Find us online</h4>
+            <div class="cu-social-links">
+              <a href="https://instagram.com" target="_blank" class="cu-social-link">
+                <i data-lucide="instagram"></i>
+                <span>@mindsync.app</span>
+              </a>
+              <a href="https://twitter.com" target="_blank" class="cu-social-link">
+                <i data-lucide="twitter"></i>
+                <span>@MindSyncApp</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" class="cu-social-link">
+                <i data-lucide="linkedin"></i>
+                <span>MindSync</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Based in -->
+          <div class="cu-sidebar-card">
+            <div class="cu-sidebar-icon"><i data-lucide="map-pin"></i></div>
+            <h4>Based in</h4>
+            <p class="cu-location">Hyderabad, India 🇮🇳<br><span>Serving people everywhere.</span></p>
+          </div>
+
+          <!-- Commitment note -->
+          <div class="cu-sidebar-card cu-sidebar-highlight">
+            <p class="cu-commit-text">"We built MindSync because we needed it ourselves. Every message you send goes to a person who gets it."</p>
+            <p class="cu-commit-sig">— Meera, Founder</p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FAQ ================= -->
+  <section class="cu-faq">
+    <div class="cu-container">
+      <div class="cu-faq-header">
+        <span class="cu-eyebrow-dark">Quick answers</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+
+      <div class="cu-faq-grid" id="faqGrid">
+
+        <div class="cu-faq-item">
+          <button class="cu-faq-q" onclick="toggleFaq(this)">
+            <span>Is MindSync free to use?</span>
+            <i data-lucide="plus"></i>
+          </button>
+          <div class="cu-faq-a">
+            <p>The core journaling, mood tracking, and personal stories features are free. We offer a Pro plan with advanced insights and unlimited history. No features are hidden behind a paywall without you knowing upfront.</p>
+          </div>
+        </div>
+
+        <div class="cu-faq-item">
+          <button class="cu-faq-q" onclick="toggleFaq(this)">
+            <span>Is my journal private?</span>
+            <i data-lucide="plus"></i>
+          </button>
+          <div class="cu-faq-a">
+            <p>Completely. Your journal entries are encrypted and only accessible to you. We don't read them, we don't train AI models on them without explicit consent, and we never share them with third parties. Your words are yours.</p>
+          </div>
+        </div>
+
+        <div class="cu-faq-item">
+          <button class="cu-faq-q" onclick="toggleFaq(this)">
+            <span>Is MindSync a replacement for therapy?</span>
+            <i data-lucide="plus"></i>
+          </button>
+          <div class="cu-faq-a">
+            <p>No, and we're honest about that. MindSync is a self-reflection tool. It can complement therapy, help you track patterns between sessions, and make it easier to articulate how you're feeling — but it is not a substitute for professional mental health support. If you're struggling, please reach out to a therapist or counsellor.</p>
+          </div>
+        </div>
+
+        <div class="cu-faq-item">
+          <button class="cu-faq-q" onclick="toggleFaq(this)">
+            <span>How do I delete my account and data?</span>
+            <i data-lucide="plus"></i>
+          </button>
+          <div class="cu-faq-a">
+            <p>Go to Settings → Account → Delete Account. Your data is permanently erased within 48 hours. We don't retain backups of deleted accounts. If you have trouble, email us at support@mindsync.app and we'll handle it manually within 24 hours.</p>
+          </div>
+        </div>
+
+        <div class="cu-faq-item">
+          <button class="cu-faq-q" onclick="toggleFaq(this)">
+            <span>Can I submit a story anonymously?</span>
+            <i data-lucide="plus"></i>
+          </button>
+          <div class="cu-faq-a">
+            <p>Yes. When you submit a story via the Personal Stories page, you can choose any name — including "Anonymous." We only display what you choose to share. The email you use to submit is never shown publicly.</p>
+          </div>
+        </div>
+
+        <div class="cu-faq-item">
+          <button class="cu-faq-q" onclick="toggleFaq(this)">
+            <span>Do you have an app for iOS and Android?</span>
+            <i data-lucide="plus"></i>
+          </button>
+          <div class="cu-faq-a">
+            <p>A mobile app is currently in development and expected in late 2026. For now, MindSync is a web app that works well on mobile browsers. You can add it to your home screen for a near-native experience.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= BOTTOM CTA ================= -->
+  <section class="cu-bottom-cta">
+    <div class="cu-container">
+      <div class="cu-bottom-inner">
+        <h2>Still have questions?</h2>
+        <p>Scroll back up and send us a message — or just say hello. We genuinely love hearing from the people who use MindSync.</p>
+        <button class="cu-scroll-btn" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})">
+          <i data-lucide="arrow-up"></i> Go to contact form
+        </button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>🧠 MindSync</h3>
+        <p>A quiet space to reflect, understand, and grow emotionally.</p>
+        <div class="social-icons">
+          <a href="https://instagram.com" target="_blank"><i data-lucide="instagram"></i></a>
+          <a href="https://facebook.com" target="_blank"><i data-lucide="facebook"></i></a>
+          <a href="https://twitter.com" target="_blank"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="index.html">Home</a><a href="#">Features</a><a href="#">How It Works</a>
+      </div>
+      <div class="footer-column">
+        <h4>Account</h4>
+        <a href="login.html">Login</a><a href="signup.html">Sign Up</a>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <a href="contactus.html">Contact</a><a href="#">Privacy Policy</a><a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 MindSync. All rights reserved.</div>
+  </footer>
+
+
+  <script>
+    lucide.createIcons();
+
+    /* ===== TOPIC CHIPS ===== */
+    let selectedTopic = 'General enquiry';
+
+    document.querySelectorAll('.cu-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cu-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTopic = btn.dataset.topic;
+        document.getElementById('cu-subject').value = selectedTopic;
+      });
+    });
+
+    function setTopic(topic) {
+      document.querySelectorAll('.cu-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.topic === topic);
+      });
+      selectedTopic = topic;
+      document.getElementById('cu-subject').value = topic;
+      document.querySelector('.cu-form-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ===== CHAR COUNT ===== */
+    function updateCuCount() {
+      const len = document.getElementById('cu-message').value.length;
+      document.getElementById('cuCharCount').textContent = len + ' / 1000';
+    }
+
+    /* ===== MOOD SELECTOR ===== */
+    const moodMessages = {
+      great:      "That's wonderful to hear 😊 We love knowing people are doing well.",
+      okay:       "Okay is perfectly fine. We're here whenever you need us.",
+      struggling: "We're really glad you reached out. We see you, and you're not alone.",
+      anxious:    "Thank you for sharing that. Take your time — there's no rush.",
+      hopeful:    "Hopeful is a beautiful place to be 🌱 We're rooting for you.",
+    };
+
+    let selectedMood = '';
+
+    function selectMood(btn) {
+      document.querySelectorAll('.cu-mood').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedMood = btn.dataset.mood;
+      const resp = document.getElementById('moodResponse');
+      resp.textContent = moodMessages[selectedMood] || '';
+      resp.classList.add('cu-mood-show');
+    }
+
+    /* ===== FORM SUBMIT ===== */
+    function submitForm() {
+      const email = document.getElementById('cu-email').value.trim();
+      const message = document.getElementById('cu-message').value.trim();
+
+      if (!email) { showCuToast('Please enter your email address.'); return; }
+      if (!email.includes('@')) { showCuToast('Please enter a valid email address.'); return; }
+      if (!message) { showCuToast('Please write your message before sending.'); return; }
+
+      // Simulate submission
+      const btn = document.querySelector('.cu-submit-btn');
+      btn.innerHTML = '<i data-lucide="loader"></i> Sending…';
+      btn.disabled = true;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        document.getElementById('contactForm').style.display = 'none';
+        document.querySelector('.cu-form-header').style.display = 'none';
+        document.querySelector('.cu-topic-row').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'flex';
+      }, 1200);
+    }
+
+    function resetForm() {
+      document.getElementById('contactForm').style.display = 'block';
+      document.querySelector('.cu-form-header').style.display = 'block';
+      document.querySelector('.cu-topic-row').style.display = 'block';
+      document.getElementById('formSuccess').style.display = 'none';
+      ['cu-name','cu-email','cu-subject','cu-message'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('cuCharCount').textContent = '0 / 1000';
+      document.getElementById('moodResponse').textContent = '';
+      document.querySelectorAll('.cu-mood').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.cu-chip').forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-topic="General enquiry"]').classList.add('active');
+      selectedTopic = 'General enquiry';
+      const btn = document.querySelector('.cu-submit-btn');
+      btn.innerHTML = '<i data-lucide="send"></i> Send Message';
+      btn.disabled = false;
+      lucide.createIcons();
+    }
+
+    /* ===== FAQ ACCORDION ===== */
+    function toggleFaq(btn) {
+      const item = btn.closest('.cu-faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.cu-faq-item').forEach(i => i.classList.remove('open'));
+      // Open clicked if it wasn't open
+      if (!isOpen) item.classList.add('open');
+      lucide.createIcons();
+    }
+
+    /* ===== TOAST ===== */
+    function showCuToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'cu-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.classList.add('show'), 50);
+      setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3200);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    const channelCards = document.querySelectorAll('.cu-channel-card');
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('cu-visible'), i * 100);
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    channelCards.forEach(el => cardObserver.observe(el));
+  </script>
+
+</body>
+</html>

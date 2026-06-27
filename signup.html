@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Sign Up — MindSync</title>
+  <link rel="stylesheet" href="auth.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-body">
+
+  <div class="auth-layout">
+
+    <!-- ===== LEFT PANEL ===== -->
+    <div class="auth-left">
+      <div class="auth-orb auth-orb1"></div>
+      <div class="auth-orb auth-orb2"></div>
+
+      <a href="index.html" class="auth-logo">🧠 Mind<span>Sync</span></a>
+
+      <div class="auth-left-content">
+        <h2 class="auth-panel-title">Your mind deserves a quiet space.</h2>
+        <p class="auth-panel-sub">Join thousands of people building emotional clarity — one reflection at a time.</p>
+
+        <!-- Steps -->
+        <div class="auth-steps-preview">
+          <div class="auth-step-prev">
+            <div class="auth-step-num">01</div>
+            <div>
+              <p class="auth-step-title">Create your account</p>
+              <p class="auth-step-desc">Takes 30 seconds. No credit card needed.</p>
+            </div>
+          </div>
+          <div class="auth-step-prev">
+            <div class="auth-step-num">02</div>
+            <div>
+              <p class="auth-step-title">Write your first entry</p>
+              <p class="auth-step-desc">Guided prompts or free writing — your choice.</p>
+            </div>
+          </div>
+          <div class="auth-step-prev">
+            <div class="auth-step-num">03</div>
+            <div>
+              <p class="auth-step-title">Begin to understand yourself</p>
+              <p class="auth-step-desc">Patterns, insights, and growth over time.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-social-proof-row">
+          <div class="auth-mini-avatars">
+            <div class="auth-mini-av" style="background:linear-gradient(135deg,#8e6bff,#c36bc4)">S</div>
+            <div class="auth-mini-av" style="background:linear-gradient(135deg,#5dc9e2,#2a7abf)">A</div>
+            <div class="auth-mini-av" style="background:linear-gradient(135deg,#e27b5d,#c44b6e)">N</div>
+            <div class="auth-mini-av" style="background:linear-gradient(135deg,#7bc67e,#2e8b57)">R</div>
+          </div>
+          <p><strong>12,000+</strong> people already on their journey</p>
+        </div>
+      </div>
+
+      <p class="auth-left-footer">© 2026 MindSync · Free forever for core features</p>
+    </div>
+
+    <!-- ===== RIGHT PANEL (FORM) ===== -->
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+
+        <!-- Step indicator -->
+        <div class="auth-step-dots" id="stepDots">
+          <div class="auth-step-dot active" id="sd1"></div>
+          <div class="auth-step-line"></div>
+          <div class="auth-step-dot" id="sd2"></div>
+          <div class="auth-step-line"></div>
+          <div class="auth-step-dot" id="sd3"></div>
+        </div>
+
+        <!-- STEP 1: Account details -->
+        <div id="signupStep1">
+          <div class="auth-form-header">
+            <h1>Create your account</h1>
+            <p>Already have one? <a href="login.html" class="auth-switch-link">Log in</a></p>
+          </div>
+
+          <div class="auth-error" id="signupError" style="display:none">
+            <i data-lucide="alert-circle"></i>
+            <span id="signupErrorMsg"></span>
+          </div>
+
+          <div class="auth-form">
+
+            <div class="auth-field">
+              <label for="signupName">Full name</label>
+              <div class="auth-input-wrap">
+                <i data-lucide="user" class="auth-input-icon"></i>
+                <input type="text" id="signupName" placeholder="Priya Sharma" autocomplete="name">
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="signupEmail">Email address</label>
+              <div class="auth-input-wrap">
+                <i data-lucide="mail" class="auth-input-icon"></i>
+                <input type="email" id="signupEmail" placeholder="you@email.com" autocomplete="email" oninput="checkEmail()">
+              </div>
+              <p class="auth-field-hint" id="emailHint"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="signupPassword">Password</label>
+              <div class="auth-input-wrap">
+                <i data-lucide="lock" class="auth-input-icon"></i>
+                <input type="password" id="signupPassword" placeholder="At least 8 characters" autocomplete="new-password" oninput="checkStrength()">
+                <button class="auth-eye-btn" onclick="togglePwd('signupPassword', this)" tabindex="-1" type="button">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <!-- Password strength bar -->
+              <div class="auth-strength-bar">
+                <div class="auth-strength-fill" id="strengthFill"></div>
+              </div>
+              <p class="auth-strength-label" id="strengthLabel"></p>
+            </div>
+
+            <div class="auth-field">
+              <label for="signupConfirm">Confirm password</label>
+              <div class="auth-input-wrap">
+                <i data-lucide="lock" class="auth-input-icon"></i>
+                <input type="password" id="signupConfirm" placeholder="Re-enter password" autocomplete="new-password" oninput="checkConfirm()">
+                <button class="auth-eye-btn" onclick="togglePwd('signupConfirm', this)" tabindex="-1" type="button">
+                  <i data-lucide="eye"></i>
+                </button>
+              </div>
+              <p class="auth-field-hint" id="confirmHint"></p>
+            </div>
+
+            <button class="auth-submit-btn" onclick="goStep2()">
+              <span>Continue</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <div class="auth-divider"><span>or sign up with</span></div>
+
+            <div class="auth-social-row">
+              <button class="auth-social-btn" onclick="socialSignup('Google')">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+              </button>
+              <button class="auth-social-btn" onclick="socialSignup('Apple')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.77M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                Apple
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- STEP 2: Personalisation -->
+        <div id="signupStep2" style="display:none">
+          <div class="auth-form-header">
+            <h1>Personalise your space</h1>
+            <p>Help us understand what you're looking for.</p>
+          </div>
+          <div class="auth-form">
+
+            <div class="auth-field">
+              <label>What brings you to MindSync?</label>
+              <div class="auth-option-grid" id="reasonGrid">
+                <button class="auth-option" data-val="understand">Understand my emotions</button>
+                <button class="auth-option" data-val="anxiety">Manage anxiety or stress</button>
+                <button class="auth-option" data-val="journal">Build a journaling habit</button>
+                <button class="auth-option" data-val="grief">Process grief or loss</button>
+                <button class="auth-option" data-val="growth">Personal growth</button>
+                <button class="auth-option" data-val="curious">Just exploring</button>
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label>How often would you like to reflect?</label>
+              <div class="auth-option-grid" id="freqGrid">
+                <button class="auth-option" data-val="daily">Daily</button>
+                <button class="auth-option" data-val="few">A few times a week</button>
+                <button class="auth-option" data-val="weekly">Weekly</button>
+                <button class="auth-option" data-val="whenever">Whenever I need to</button>
+              </div>
+            </div>
+
+            <div class="auth-step-nav">
+              <button class="auth-back-link" onclick="goStep1()"><i data-lucide="arrow-left"></i> Back</button>
+              <button class="auth-submit-btn auth-submit-sm" onclick="goStep3()">
+                <span>Continue</span><i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Final submit -->
+        <div id="signupStep3" style="display:none">
+          <div class="auth-form-header">
+            <h1>Almost there</h1>
+            <p>Review and create your account.</p>
+          </div>
+          <div class="auth-form">
+
+            <div class="auth-review-card" id="reviewCard"></div>
+
+            <div class="auth-field" style="margin-top:20px">
+              <label class="auth-checkbox-label">
+                <input type="checkbox" id="agreeTerms">
+                <span>I agree to MindSync's <a href="#" class="auth-switch-link">Terms of Service</a> and <a href="#" class="auth-switch-link">Privacy Policy</a></span>
+              </label>
+            </div>
+
+            <div class="auth-field">
+              <label class="auth-checkbox-label">
+                <input type="checkbox" id="agreeMarketing">
+                <span>Send me occasional tips and updates (optional)</span>
+              </label>
+            </div>
+
+            <div class="auth-error" id="finalError" style="display:none">
+              <i data-lucide="alert-circle"></i>
+              <span id="finalErrorMsg"></span>
+            </div>
+
+            <button class="auth-submit-btn" onclick="createAccount()">
+              <span id="createBtnText">Create My Account</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+
+            <div class="auth-step-nav" style="justify-content:center;margin-top:12px">
+              <button class="auth-back-link" onclick="goStep2()"><i data-lucide="arrow-left"></i> Go back</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SUCCESS STATE -->
+        <div id="signupSuccess" style="display:none">
+          <div class="auth-success-wrap">
+            <div class="auth-success-anim">
+              <div class="auth-success-ring"></div>
+              <div class="auth-success-check">✓</div>
+            </div>
+            <h2>You're in.</h2>
+            <p>Welcome to MindSync, <strong id="welcomeName"></strong>. Your quiet space is ready.</p>
+            <p class="auth-redirect-note">Taking you there in <span id="countdown">3</span>…</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="auth-right-footer">Your data is private and encrypted. We never sell it. <a href="#">Learn more</a></p>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    /* ===== CHECK ALREADY LOGGED IN ===== */
+    if (!localStorage.getItem('ms_just_logged_out')) {
+      const _s = JSON.parse(localStorage.getItem('ms_session') || 'null');
+      if (_s && (!_s.expires || Date.now() < _s.expires)) window.location.href = 'index.html';
+    } else {
+      localStorage.removeItem('ms_just_logged_out');
+    }
+
+    let selectedReason = '';
+    let selectedFreq = '';
+
+    /* ===== TOGGLE PASSWORD ===== */
+    function togglePwd(id, btn) {
+      const inp = document.getElementById(id);
+      const isText = inp.type === 'text';
+      inp.type = isText ? 'password' : 'text';
+      btn.innerHTML = isText ? '<i data-lucide="eye"></i>' : '<i data-lucide="eye-off"></i>';
+      lucide.createIcons();
+    }
+
+    /* ===== EMAIL CHECK ===== */
+    function checkEmail() {
+      const email = document.getElementById('signupEmail').value.trim();
+      const hint = document.getElementById('emailHint');
+      if (!email) { hint.textContent = ''; return; }
+      const users = JSON.parse(localStorage.getItem('ms_users') || '[]');
+      if (users.find(u => u.email === email)) {
+        hint.textContent = '⚠ An account with this email already exists.';
+        hint.style.color = '#e05b7f';
+      } else if (email.includes('@')) {
+        hint.textContent = '✓ Email looks good.';
+        hint.style.color = '#3da86b';
+      } else {
+        hint.textContent = '';
+      }
+    }
+
+    /* ===== PASSWORD STRENGTH ===== */
+    function checkStrength() {
+      const pwd = document.getElementById('signupPassword').value;
+      const fill = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      if (!pwd) { fill.style.width = '0'; label.textContent = ''; return; }
+
+      let score = 0;
+      if (pwd.length >= 8) score++;
+      if (/[A-Z]/.test(pwd)) score++;
+      if (/[0-9]/.test(pwd)) score++;
+      if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+      const levels = [
+        { w: '25%', color: '#e05b7f', text: 'Weak' },
+        { w: '50%', color: '#f5a623', text: 'Fair' },
+        { w: '75%', color: '#5dc9e2', text: 'Good' },
+        { w: '100%', color: '#3da86b', text: 'Strong 🔒' },
+      ];
+      const lvl = levels[Math.max(0, score - 1)];
+      fill.style.width = lvl.w;
+      fill.style.background = lvl.color;
+      label.textContent = lvl.text;
+      label.style.color = lvl.color;
+    }
+
+    /* ===== CONFIRM MATCH ===== */
+    function checkConfirm() {
+      const pwd = document.getElementById('signupPassword').value;
+      const conf = document.getElementById('signupConfirm').value;
+      const hint = document.getElementById('confirmHint');
+      if (!conf) { hint.textContent = ''; return; }
+      if (pwd === conf) {
+        hint.textContent = '✓ Passwords match.';
+        hint.style.color = '#3da86b';
+      } else {
+        hint.textContent = '✗ Passwords do not match.';
+        hint.style.color = '#e05b7f';
+      }
+    }
+
+    /* ===== OPTION GRIDS ===== */
+    document.getElementById('reasonGrid').querySelectorAll('.auth-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('reasonGrid').querySelectorAll('.auth-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedReason = btn.dataset.val;
+      });
+    });
+
+    document.getElementById('freqGrid').querySelectorAll('.auth-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('freqGrid').querySelectorAll('.auth-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedFreq = btn.dataset.val;
+      });
+    });
+
+    /* ===== STEP NAVIGATION ===== */
+    function setStepDots(n) {
+      [1,2,3].forEach(i => {
+        const dot = document.getElementById('sd'+i);
+        dot.classList.remove('active','done');
+        if (i < n) dot.classList.add('done');
+        if (i === n) dot.classList.add('active');
+      });
+    }
+
+    function goStep1() {
+      document.getElementById('signupStep2').style.display = 'none';
+      document.getElementById('signupStep1').style.display = 'block';
+      setStepDots(1);
+      lucide.createIcons();
+    }
+
+    function goStep2() {
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const pwd = document.getElementById('signupPassword').value;
+      const conf = document.getElementById('signupConfirm').value;
+
+      document.getElementById('signupError').style.display = 'none';
+
+      if (!name) { showSignupError('Please enter your full name.'); return; }
+      if (!email || !email.includes('@')) { showSignupError('Please enter a valid email address.'); return; }
+      if (pwd.length < 8) { showSignupError('Password must be at least 8 characters.'); return; }
+      if (pwd !== conf) { showSignupError('Passwords do not match.'); return; }
+
+      const users = JSON.parse(localStorage.getItem('ms_users') || '[]');
+      if (users.find(u => u.email === email)) {
+        showSignupError('An account with this email already exists. Try logging in.');
+        return;
+      }
+
+      document.getElementById('signupStep1').style.display = 'none';
+      document.getElementById('signupStep2').style.display = 'block';
+      setStepDots(2);
+      lucide.createIcons();
+    }
+
+    function goStep3() {
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const reason = selectedReason;
+      const freq = selectedFreq;
+
+      const reasonLabels = { understand:'Understand my emotions', anxiety:'Manage anxiety or stress', journal:'Build a journaling habit', grief:'Process grief or loss', growth:'Personal growth', curious:'Just exploring' };
+      const freqLabels = { daily:'Daily', few:'A few times a week', weekly:'Weekly', whenever:'Whenever I need to' };
+
+      document.getElementById('reviewCard').innerHTML = `
+        <div class="auth-review-row"><span>Name</span><strong>${name}</strong></div>
+        <div class="auth-review-row"><span>Email</span><strong>${email}</strong></div>
+        ${reason ? `<div class="auth-review-row"><span>Goal</span><strong>${reasonLabels[reason] || reason}</strong></div>` : ''}
+        ${freq ? `<div class="auth-review-row"><span>Frequency</span><strong>${freqLabels[freq] || freq}</strong></div>` : ''}
+      `;
+
+      document.getElementById('signupStep2').style.display = 'none';
+      document.getElementById('signupStep3').style.display = 'block';
+      setStepDots(3);
+      lucide.createIcons();
+    }
+
+    /* ===== CREATE ACCOUNT ===== */
+    function createAccount() {
+      if (!document.getElementById('agreeTerms').checked) {
+        document.getElementById('finalErrorMsg').textContent = 'Please agree to the Terms of Service to continue.';
+        document.getElementById('finalError').style.display = 'flex';
+        lucide.createIcons();
+        return;
+      }
+
+      document.getElementById('finalError').style.display = 'none';
+      const btn = document.querySelector('#signupStep3 .auth-submit-btn');
+      btn.innerHTML = '<span>Creating account…</span><i data-lucide="loader"></i>';
+      btn.disabled = true;
+      lucide.createIcons();
+
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const pwd = document.getElementById('signupPassword').value;
+      const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+
+      setTimeout(() => {
+        const uid = 'u_' + Date.now();
+        const user = { uid, name, email, password: pwd, avatar: initials, reason: selectedReason, freq: selectedFreq, joined: Date.now() };
+
+        const users = JSON.parse(localStorage.getItem('ms_users') || '[]');
+        users.push(user);
+        localStorage.setItem('ms_users', JSON.stringify(users));
+
+        // Auto-login
+        localStorage.setItem('ms_session', JSON.stringify({ uid, name, email, avatar: initials, expires: null }));
+
+        // Show success
+        document.getElementById('signupStep3').style.display = 'none';
+        document.getElementById('stepDots').style.display = 'none';
+        document.getElementById('signupSuccess').style.display = 'flex';
+        document.getElementById('welcomeName').textContent = name.split(' ')[0];
+
+        // Countdown
+        let c = 3;
+        const cd = document.getElementById('countdown');
+        const interval = setInterval(() => {
+          c--;
+          cd.textContent = c;
+          if (c <= 0) { clearInterval(interval); window.location.href = 'index.html'; }
+        }, 1000);
+      }, 1200);
+    }
+
+    function showSignupError(msg) {
+      document.getElementById('signupErrorMsg').textContent = msg;
+      document.getElementById('signupError').style.display = 'flex';
+      lucide.createIcons();
+    }
+
+    function socialSignup(p) { showToast(`${p} signup coming soon!`); }
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'auth-toast';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.classList.add('show'), 50);
+      setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3000);
+    }
+  </script>
+
+</body>
+</html>

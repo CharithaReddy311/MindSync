@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Journal — MindMend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="journal.css"/>
+</head>
+<body>
+
+<!-- ───────── NAV ───────── -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-mark">M</span>
+    <span class="logo-text">MindMend</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="journal.html" class="active">Journal</a>
+    <a href="quiz.html">Mood Quiz</a>
+    <a href="podcasts.html">Podcasts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <button class="nav-cta">New Entry</button>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<section class="journal-hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Your safe space</span>
+    <h1 class="hero-title">Write it out.<br/><em>Let it go.</em></h1>
+    <p class="hero-sub">Your journal is private, honest, and always here at 2 a.m. when everything feels loud.</p>
+  </div>
+
+  <!-- MOOD RING SELECTOR -->
+  <div class="mood-ring-wrap">
+    <p class="mood-label">What's your mood today?</p>
+    <div class="mood-ring">
+      <button class="mood-btn active" data-mood="reflective" data-color="#8e6bff" data-emoji="🌙">
+        <span class="mood-emoji">🌙</span>
+        <span class="mood-name">Reflective</span>
+      </button>
+      <button class="mood-btn" data-mood="anxious" data-color="#c36bc4" data-emoji="🌊">
+        <span class="mood-emoji">🌊</span>
+        <span class="mood-name">Anxious</span>
+      </button>
+      <button class="mood-btn" data-mood="hopeful" data-color="#6bc4a4" data-emoji="🌱">
+        <span class="mood-emoji">🌱</span>
+        <span class="mood-name">Hopeful</span>
+      </button>
+      <button class="mood-btn" data-mood="heavy" data-color="#7b8ec8" data-emoji="🌧️">
+        <span class="mood-emoji">🌧️</span>
+        <span class="mood-name">Heavy</span>
+      </button>
+      <button class="mood-btn" data-mood="grateful" data-color="#c4a46b" data-emoji="☀️">
+        <span class="mood-emoji">☀️</span>
+        <span class="mood-name">Grateful</span>
+      </button>
+      <button class="mood-btn" data-mood="numb" data-color="#a0a0b8" data-emoji="🌫️">
+        <span class="mood-emoji">🌫️</span>
+        <span class="mood-name">Numb</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── JOURNAL SPREAD ───────── -->
+<section class="journal-spread" id="write">
+  <div class="spread-container">
+
+    <!-- LEFT: Writing Area (lined paper) -->
+    <div class="paper-side">
+      <div class="paper-header">
+        <div class="paper-date" id="paper-date"></div>
+        <div class="paper-mood-tag" id="paper-mood-tag">🌙 Reflective</div>
+      </div>
+      <div class="paper-prompt" id="paper-prompt">
+        <span class="prompt-label">Today's prompt</span>
+        <p id="prompt-text">What's one thing that's been sitting heavy on your chest lately? Write it out without judgment — this page won't tell anyone.</p>
+        <button class="prompt-refresh" id="prompt-refresh" title="New prompt">↺ new prompt</button>
+      </div>
+      <div class="lined-paper">
+        <textarea id="journal-textarea" class="journal-area" placeholder="Start writing here... there's no wrong way to do this."></textarea>
+        <div class="lines-overlay" aria-hidden="true">
+          <div class="line" style="--i:0"></div><div class="line" style="--i:1"></div>
+          <div class="line" style="--i:2"></div><div class="line" style="--i:3"></div>
+          <div class="line" style="--i:4"></div><div class="line" style="--i:5"></div>
+          <div class="line" style="--i:6"></div><div class="line" style="--i:7"></div>
+          <div class="line" style="--i:8"></div><div class="line" style="--i:9"></div>
+          <div class="line" style="--i:10"></div><div class="line" style="--i:11"></div>
+          <div class="line" style="--i:12"></div><div class="line" style="--i:13"></div>
+        </div>
+      </div>
+      <div class="paper-footer">
+        <div class="word-count"><span id="word-count">0</span> words</div>
+        <div class="paper-actions">
+          <button class="action-btn action-save" id="save-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Entry
+          </button>
+          <button class="action-btn action-burn" id="burn-btn" title="Write and release — entry won't be saved">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            Write & Release
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Past Entries -->
+    <div class="entries-side">
+      <div class="entries-header">
+        <h3>Past entries</h3>
+        <div class="entries-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="reflective">🌙</button>
+          <button class="filter-btn" data-filter="anxious">🌊</button>
+          <button class="filter-btn" data-filter="hopeful">🌱</button>
+          <button class="filter-btn" data-filter="heavy">🌧️</button>
+          <button class="filter-btn" data-filter="grateful">☀️</button>
+          <button class="filter-btn" data-filter="numb">🌫️</button>
+        </div>
+      </div>
+      <div class="entries-list" id="entries-list">
+        <!-- Entries injected by JS -->
+      </div>
+      <div class="entries-empty" id="entries-empty" style="display:none">
+        <div class="empty-icon">📖</div>
+        <p>No entries yet.<br/>Your first word is the hardest one.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ───────── STREAKS & INSIGHTS ───────── -->
+<section class="insights-strip">
+  <div class="insight-card">
+    <div class="insight-num" id="streak-count">0</div>
+    <div class="insight-label">Day streak 🔥</div>
+  </div>
+  <div class="insight-divider"></div>
+  <div class="insight-card">
+    <div class="insight-num" id="total-entries">0</div>
+    <div class="insight-label">Total entries</div>
+  </div>
+  <div class="insight-divider"></div>
+  <div class="insight-card">
+    <div class="insight-num" id="total-words">0</div>
+    <div class="insight-label">Words written</div>
+  </div>
+  <div class="insight-divider"></div>
+  <div class="insight-card">
+    <div class="insight-num" id="top-mood">—</div>
+    <div class="insight-label">Most common mood</div>
+  </div>
+</section>
+
+<!-- ───────── JOURNAL TIPS ───────── -->
+<section class="tips-section">
+  <div class="tips-inner">
+    <div class="tips-header">
+      <span class="tips-eyebrow">The art of journaling</span>
+      <h2 class="tips-title">A few gentle reminders</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">✍️</div>
+        <h4>Write without editing</h4>
+        <p>Let the words come messy. Spelling mistakes, half-sentences, fragments — they're all valid. The act of writing matters more than the writing itself.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔒</div>
+        <h4>This is only yours</h4>
+        <p>Nothing you write here is stored on our servers. Everything lives locally on your device. You're the only reader of this journal.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📅</div>
+        <h4>Consistency over perfection</h4>
+        <p>Five minutes every day beats an hour once a week. Even "I don't know what to write" is a valid entry. Start small, show up often.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🕯️</div>
+        <h4>Set the mood</h4>
+        <p>Try journaling in a dimly lit room, with tea, before bed. Creating a ritual around it helps your brain associate writing with safety and release.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── BURN MODAL ───────── -->
+<div class="burn-modal" id="burn-modal">
+  <div class="burn-overlay" id="burn-overlay"></div>
+  <div class="burn-dialog">
+    <div class="fire-animation" id="fire-anim">
+      <div class="flame f1"></div>
+      <div class="flame f2"></div>
+      <div class="flame f3"></div>
+    </div>
+    <h3>Written. Released.</h3>
+    <p>Some things just need to be said — not saved. That entry is gone. You're lighter now.</p>
+    <button class="burn-close" id="burn-close">I feel better</button>
+  </div>
+</div>
+
+<!-- ───────── SAVE SUCCESS TOAST ───────── -->
+<div class="toast" id="save-toast">
+  <span>✓</span> Entry saved
+</div>
+
+<!-- ───────── ENTRY VIEW MODAL ───────── -->
+<div class="entry-modal" id="entry-modal">
+  <div class="entry-overlay" id="entry-overlay"></div>
+  <div class="entry-dialog">
+    <div class="entry-modal-header">
+      <div class="entry-modal-meta">
+        <span id="modal-date"></span>
+        <span id="modal-mood"></span>
+      </div>
+      <button class="entry-modal-close" id="entry-modal-close">✕</button>
+    </div>
+    <div class="entry-modal-body" id="modal-body"></div>
+    <div class="entry-modal-footer">
+      <button class="modal-delete-btn" id="modal-delete-btn">Delete entry</button>
+    </div>
+  </div>
+</div>
+
+<script>
+    /* ═══════════════════════════════════
+   JOURNAL.JS — MindMend
+   Mood system, entry CRUD, insights
+═══════════════════════════════════ */
+
+// ── PROMPTS BY MOOD ──
+const PROMPTS = {
+  reflective: [
+    "What's one thing that's been sitting heavy on your chest lately?",
+    "If your younger self could see you now, what might surprise them?",
+    "What story are you telling yourself that might not be completely true?",
+    "What have you been avoiding thinking about? What's underneath it?",
+    "Describe a moment from the past week that felt meaningful, even quietly so."
+  ],
+  anxious: [
+    "What's the worst-case scenario you keep playing out? Now — what's the most likely scenario?",
+    "Name three things within reach right now. What do they feel like?",
+    "What's one thing you can actually control today?",
+    "Write to your anxiety like it's a character. What does it look like? What does it want?",
+    "What would you say to a friend who was feeling exactly how you feel right now?"
+  ],
+  hopeful: [
+    "What's something small you're quietly looking forward to?",
+    "Write about a version of yourself six months from now who's doing a little better.",
+    "What's one thing that's going right — even slightly — that you haven't given yourself credit for?",
+    "If today were a good day, what would need to happen?",
+    "What's a dream you've stopped letting yourself think about? Let yourself think about it now."
+  ],
+  heavy: [
+    "You don't have to perform okay here. Just describe how this week felt, honestly.",
+    "What would feel like the smallest, most manageable step toward feeling 1% lighter?",
+    "Is there someone you miss? Write to them — you don't have to send it.",
+    "What does this heaviness feel like in your body, physically?",
+    "What would you need to hear right now — from a friend, from the universe, from yourself?"
+  ],
+  grateful: [
+    "What's something small and ordinary you'd genuinely miss if it were gone?",
+    "Who made your week better without knowing it?",
+    "Write about a moment of unexpected warmth or kindness you witnessed recently.",
+    "What's a version of yourself from a year ago who would be glad to know where you are now?",
+    "What's something your body did today that deserves a thank-you?"
+  ],
+  numb: [
+    "Describe your day like a stranger reporting it. Just the facts.",
+    "When was the last time something surprised you, in any way? Describe it.",
+    "You don't have to feel anything. Just write words. Any words. What comes?",
+    "What are you going through the motions of? Name three things you did on autopilot today.",
+    "If numbness could speak, what would it say it's protecting you from?"
+  ]
+};
+
+// ── MOOD META ──
+const MOOD_META = {
+  reflective: { emoji: '🌙', color: '#8e6bff', label: '🌙 Reflective' },
+  anxious:    { emoji: '🌊', color: '#c36bc4', label: '🌊 Anxious' },
+  hopeful:    { emoji: '🌱', color: '#6bc4a4', label: '🌱 Hopeful' },
+  heavy:      { emoji: '🌧️', color: '#7b8ec8', label: '🌧️ Heavy' },
+  grateful:   { emoji: '☀️', color: '#c4a46b', label: '☀️ Grateful' },
+  numb:       { emoji: '🌫️', color: '#a0a0b8', label: '🌫️ Numb' }
+};
+
+// ── STATE ──
+let currentMood = 'reflective';
+let currentPromptIdx = 0;
+let activeFilter = 'all';
+let viewingEntryId = null;
+
+// ── DOM REFS ──
+const paperDate       = document.getElementById('paper-date');
+const paperMoodTag    = document.getElementById('paper-mood-tag');
+const promptText      = document.getElementById('prompt-text');
+const promptRefresh   = document.getElementById('prompt-refresh');
+const textarea        = document.getElementById('journal-textarea');
+const wordCountEl     = document.getElementById('word-count');
+const saveBtn         = document.getElementById('save-btn');
+const burnBtn         = document.getElementById('burn-btn');
+const entriesList     = document.getElementById('entries-list');
+const entriesEmpty    = document.getElementById('entries-empty');
+const filterBtns      = document.querySelectorAll('.filter-btn');
+const moodBtns        = document.querySelectorAll('.mood-btn');
+
+// Insights
+const streakEl    = document.getElementById('streak-count');
+const totalEntriesEl = document.getElementById('total-entries');
+const totalWordsEl   = document.getElementById('total-words');
+const topMoodEl      = document.getElementById('top-mood');
+
+// Modals
+const burnModal   = document.getElementById('burn-modal');
+const burnOverlay = document.getElementById('burn-overlay');
+const burnClose   = document.getElementById('burn-close');
+const saveToast   = document.getElementById('save-toast');
+
+const entryModal      = document.getElementById('entry-modal');
+const entryOverlay    = document.getElementById('entry-overlay');
+const entryModalClose = document.getElementById('entry-modal-close');
+const modalDate       = document.getElementById('modal-date');
+const modalMood       = document.getElementById('modal-mood');
+const modalBody       = document.getElementById('modal-body');
+const modalDeleteBtn  = document.getElementById('modal-delete-btn');
+
+// Nav CTA
+document.querySelector('.nav-cta').addEventListener('click', () => {
+  document.getElementById('write').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => textarea.focus(), 600);
+});
+
+// ── INIT ──
+function init() {
+  setDate();
+  setPrompt();
+  renderEntries();
+  updateInsights();
+}
+
+function setDate() {
+  const now = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  paperDate.textContent = now.toLocaleDateString('en-US', opts);
+}
+
+function setPrompt() {
+  const pool = PROMPTS[currentMood];
+  currentPromptIdx = Math.floor(Math.random() * pool.length);
+  promptText.textContent = pool[currentPromptIdx];
+}
+
+// ── MOOD SWITCH ──
+moodBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    moodBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMood = btn.dataset.mood;
+    const color = btn.dataset.color;
+
+    // Update CSS variable for active mood
+    document.documentElement.style.setProperty('--mood-active', color);
+
+    // Update paper tag
+    paperMoodTag.textContent = MOOD_META[currentMood].label;
+
+    // New prompt
+    setPrompt();
+  });
+});
+
+// ── PROMPT REFRESH ──
+promptRefresh.addEventListener('click', () => {
+  const pool = PROMPTS[currentMood];
+  let idx;
+  do { idx = Math.floor(Math.random() * pool.length); } while (idx === currentPromptIdx && pool.length > 1);
+  currentPromptIdx = idx;
+  promptText.style.opacity = '0';
+  setTimeout(() => {
+    promptText.textContent = pool[idx];
+    promptText.style.opacity = '1';
+  }, 200);
+  promptText.style.transition = 'opacity 0.2s';
+});
+
+// ── WORD COUNT ──
+textarea.addEventListener('input', () => {
+  const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0);
+  wordCountEl.textContent = textarea.value.trim() === '' ? 0 : words.length;
+});
+
+// ── SAVE ENTRY ──
+saveBtn.addEventListener('click', () => {
+  const text = textarea.value.trim();
+  if (!text) return;
+
+  const entry = {
+    id: Date.now().toString(),
+    date: new Date().toISOString(),
+    mood: currentMood,
+    text,
+    words: text.split(/\s+/).filter(w => w.length > 0).length
+  };
+
+  const entries = getEntries();
+  entries.unshift(entry);
+  saveEntries(entries);
+
+  // Clear
+  textarea.value = '';
+  wordCountEl.textContent = '0';
+
+  renderEntries();
+  updateInsights();
+  showToast();
+});
+
+// ── BURN (write & release) ──
+burnBtn.addEventListener('click', () => {
+  if (!textarea.value.trim()) return;
+  textarea.value = '';
+  wordCountEl.textContent = '0';
+  burnModal.classList.add('open');
+});
+burnOverlay.addEventListener('click', () => burnModal.classList.remove('open'));
+burnClose.addEventListener('click', () => burnModal.classList.remove('open'));
+
+// ── TOAST ──
+function showToast() {
+  saveToast.classList.add('show');
+  setTimeout(() => saveToast.classList.remove('show'), 2500);
+}
+
+// ── STORAGE ──
+function getEntries() {
+  try { return JSON.parse(localStorage.getItem('mindmend_journal') || '[]'); }
+  catch { return []; }
+}
+function saveEntries(entries) {
+  localStorage.setItem('mindmend_journal', JSON.stringify(entries));
+}
+
+// ── RENDER ENTRIES ──
+function renderEntries() {
+  const entries = getEntries();
+  const filtered = activeFilter === 'all' ? entries : entries.filter(e => e.mood === activeFilter);
+
+  entriesList.innerHTML = '';
+
+  if (filtered.length === 0) {
+    entriesEmpty.style.display = 'block';
+    return;
+  }
+  entriesEmpty.style.display = 'none';
+
+  filtered.forEach(entry => {
+    const meta = MOOD_META[entry.mood] || MOOD_META.reflective;
+    const date = new Date(entry.date);
+    const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const timeStr = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+    const card = document.createElement('div');
+    card.className = 'entry-card';
+    card.style.setProperty('--entry-color', meta.color);
+    card.dataset.id = entry.id;
+    card.innerHTML = `
+      <div class="entry-card-top">
+        <span class="entry-card-date">${dateStr} · ${timeStr}</span>
+        <span class="entry-card-mood">${meta.emoji}</span>
+      </div>
+      <div class="entry-card-preview">${escapeHtml(entry.text)}</div>
+      <div class="entry-card-words">${entry.words} words</div>
+    `;
+    card.addEventListener('click', () => openEntryModal(entry.id));
+    entriesList.appendChild(card);
+  });
+}
+
+// ── FILTER ──
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderEntries();
+  });
+});
+
+// ── ENTRY MODAL ──
+function openEntryModal(id) {
+  const entries = getEntries();
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+
+  viewingEntryId = id;
+  const meta = MOOD_META[entry.mood] || MOOD_META.reflective;
+  const date = new Date(entry.date);
+  modalDate.textContent = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  modalMood.textContent = meta.emoji;
+  modalBody.textContent = entry.text;
+  entryModal.classList.add('open');
+}
+entryOverlay.addEventListener('click', () => entryModal.classList.remove('open'));
+entryModalClose.addEventListener('click', () => entryModal.classList.remove('open'));
+
+modalDeleteBtn.addEventListener('click', () => {
+  if (!viewingEntryId) return;
+  let entries = getEntries();
+  entries = entries.filter(e => e.id !== viewingEntryId);
+  saveEntries(entries);
+  entryModal.classList.remove('open');
+  renderEntries();
+  updateInsights();
+});
+
+// ── INSIGHTS ──
+function updateInsights() {
+  const entries = getEntries();
+  totalEntriesEl.textContent = entries.length;
+  totalWordsEl.textContent   = entries.reduce((s, e) => s + (e.words || 0), 0);
+
+  // Streak
+  streakEl.textContent = calcStreak(entries);
+
+  // Top mood
+  if (entries.length === 0) {
+    topMoodEl.textContent = '—';
+    return;
+  }
+  const moodCounts = {};
+  entries.forEach(e => { moodCounts[e.mood] = (moodCounts[e.mood] || 0) + 1; });
+  const top = Object.entries(moodCounts).sort((a,b) => b[1] - a[1])[0];
+  topMoodEl.textContent = MOOD_META[top[0]]?.emoji || '—';
+}
+
+function calcStreak(entries) {
+  if (entries.length === 0) return 0;
+  const days = new Set(entries.map(e => new Date(e.date).toDateString()));
+  let streak = 0;
+  const today = new Date();
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    if (days.has(d.toDateString())) streak++;
+    else if (i > 0) break;
+  }
+  return streak;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── START ──
+init();
+</script>
+</body>
+</html>
+

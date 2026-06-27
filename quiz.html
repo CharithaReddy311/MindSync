@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mood Quiz — MindMend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="quiz.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <span class="logo-mark">M</span>
+    <span class="logo-text">MindMend</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="journal.html">Journal</a>
+    <a href="quiz.html" class="active">Mood Quiz</a>
+    <a href="podcasts.html">Podcasts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════ -->
+<!-- STEP 0: HERO / MOOD SELECTION      -->
+<!-- ══════════════════════════════════ -->
+<section class="step" id="step-mood">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="step-inner">
+    <span class="eyebrow">5-minute check-in</span>
+    <h1 class="quiz-title">How are you feeling <em>right now?</em></h1>
+    <p class="quiz-sub">Be honest — this isn't graded. Choose the mood that's closest to what's going on inside.</p>
+
+    <div class="mood-grid">
+      <button class="mood-card" data-mood="anxious">
+        <div class="mood-aura" style="--aura:#c36bc4"></div>
+        <div class="mood-big-emoji">🌊</div>
+        <div class="mood-card-name">Anxious</div>
+        <div class="mood-card-desc">Racing thoughts, tight chest, can't settle</div>
+      </button>
+      <button class="mood-card" data-mood="sad">
+        <div class="mood-aura" style="--aura:#7b8ec8"></div>
+        <div class="mood-big-emoji">🌧️</div>
+        <div class="mood-card-name">Sad</div>
+        <div class="mood-card-desc">Heavy heart, low energy, tearful</div>
+      </button>
+      <button class="mood-card" data-mood="angry">
+        <div class="mood-aura" style="--aura:#c46b6b"></div>
+        <div class="mood-big-emoji">🔥</div>
+        <div class="mood-card-name">Angry</div>
+        <div class="mood-card-desc">Frustrated, irritated, on edge</div>
+      </button>
+      <button class="mood-card" data-mood="numb">
+        <div class="mood-aura" style="--aura:#a0a0b8"></div>
+        <div class="mood-big-emoji">🌫️</div>
+        <div class="mood-card-name">Numb</div>
+        <div class="mood-card-desc">Disconnected, empty, going through motions</div>
+      </button>
+      <button class="mood-card" data-mood="overwhelmed">
+        <div class="mood-aura" style="--aura:#8e6bff"></div>
+        <div class="mood-big-emoji">🌀</div>
+        <div class="mood-card-name">Overwhelmed</div>
+        <div class="mood-card-desc">Too much at once, can't think straight</div>
+      </button>
+      <button class="mood-card" data-mood="lonely">
+        <div class="mood-aura" style="--aura:#6bc4a4"></div>
+        <div class="mood-big-emoji">🌑</div>
+        <div class="mood-card-name">Lonely</div>
+        <div class="mood-card-desc">Unseen, isolated, disconnected from others</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!-- STEP 1: QUESTIONS                  -->
+<!-- ══════════════════════════════════ -->
+<section class="step hidden" id="step-questions">
+  <div class="step-inner">
+    <div class="quiz-progress-wrap">
+      <div class="quiz-mood-pill" id="quiz-mood-pill"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-label"><span id="q-current">1</span> of <span id="q-total">5</span></div>
+    </div>
+
+    <div class="question-area" id="question-area">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ -->
+<!-- STEP 2: RESULT / PRESCRIPTION     -->
+<!-- ══════════════════════════════════ -->
+<section class="step hidden" id="step-result">
+  <div class="step-inner">
+    <div class="rx-card" id="rx-card">
+      <div class="rx-header">
+        <div class="rx-logo-row">
+          <div class="rx-symbol">℞</div>
+          <div class="rx-brand">MindMend · Prescription</div>
+        </div>
+        <div class="rx-patient">
+          <span class="rx-label">Feeling</span>
+          <span class="rx-value" id="rx-mood-label"></span>
+        </div>
+        <div class="rx-date" id="rx-date"></div>
+      </div>
+
+      <div class="rx-divider"></div>
+
+      <div class="rx-body">
+        <div class="rx-title" id="rx-title"></div>
+        <p class="rx-summary" id="rx-summary"></p>
+
+        <div class="rx-section-label">What you're experiencing</div>
+        <ul class="rx-insight-list" id="rx-insights"></ul>
+
+        <div class="rx-section-label" style="margin-top:1.5rem">Your prescription — try these</div>
+        <div class="rx-techniques" id="rx-techniques"></div>
+
+        <div class="rx-affirmation-box" id="rx-affirmation"></div>
+
+        <div class="rx-section-label" style="margin-top:1.5rem">Explore more</div>
+        <div class="rx-resources" id="rx-resources"></div>
+      </div>
+
+      <div class="rx-footer">
+        <button class="rx-restart" id="rx-restart">Take quiz again</button>
+        <a href="journal.html" class="rx-journal-link">Write about this →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+    /* ═══════════════════════════════════════════
+   QUIZ.JS — MindMend
+   Mood → questions → Rx prescription card
+═══════════════════════════════════════════ */
+
+// ══════════════════════════════════════════
+// QUESTION BANK — 5 questions per mood
+// ══════════════════════════════════════════
+const QUESTION_BANK = {
+  anxious: [
+    {
+      text: "When anxiety hits, where do you feel it most?",
+      options: [
+        { icon: "💓", text: "Chest — tight, racing heartbeat" },
+        { icon: "🧠", text: "Mind — thoughts spinning, can't slow down" },
+        { icon: "😤", text: "Body — tense muscles, shallow breathing" },
+        { icon: "😶", text: "Hard to tell — I feel detached" }
+      ]
+    },
+    {
+      text: "What usually triggers your anxious moments?",
+      options: [
+        { icon: "📱", text: "Social situations or what others think of me" },
+        { icon: "📋", text: "Work, deadlines, performance pressure" },
+        { icon: "❓", text: "Uncertainty about the future" },
+        { icon: "🔁", text: "Replaying past mistakes or conversations" }
+      ]
+    },
+    {
+      text: "How long have these feelings been showing up?",
+      options: [
+        { icon: "⚡", text: "Just today — something specific happened" },
+        { icon: "📅", text: "This week — it's been building" },
+        { icon: "🗓️", text: "A few months" },
+        { icon: "♾️", text: "Most of my life, honestly" }
+      ]
+    },
+    {
+      text: "What do you usually do when anxiety spikes?",
+      options: [
+        { icon: "🏃", text: "Try to distract myself or stay busy" },
+        { icon: "🛌", text: "Withdraw and isolate" },
+        { icon: "📞", text: "Reach out to someone" },
+        { icon: "😶", text: "Freeze — I don't know what to do" }
+      ]
+    },
+    {
+      text: "What would feel most helpful right now?",
+      options: [
+        { icon: "🌬️", text: "A breathing technique I can use immediately" },
+        { icon: "📝", text: "A way to reframe my anxious thoughts" },
+        { icon: "🧘", text: "Something physical to calm my body" },
+        { icon: "🤝", text: "Knowing I'm not alone in this" }
+      ]
+    }
+  ],
+
+  sad: [
+    {
+      text: "How would you describe this sadness?",
+      options: [
+        { icon: "🌊", text: "Deep and heavy — it's hard to move" },
+        { icon: "😶", text: "Quiet and gray — not crying, just flat" },
+        { icon: "💔", text: "Sharp — something specific happened" },
+        { icon: "😮‍💨", text: "Tired — I'm just exhausted by it all" }
+      ]
+    },
+    {
+      text: "What does this sadness seem to be about?",
+      options: [
+        { icon: "💔", text: "Loss — a person, a relationship, or a version of myself" },
+        { icon: "🪞", text: "Feeling like I'm not enough or I'm failing" },
+        { icon: "🌍", text: "The state of the world — it's too much" },
+        { icon: "❓", text: "I honestly don't know — it just is" }
+      ]
+    },
+    {
+      text: "When did you last feel genuinely okay?",
+      options: [
+        { icon: "☀️", text: "Earlier today / this week" },
+        { icon: "🗓️", text: "A few weeks ago" },
+        { icon: "📆", text: "Months ago" },
+        { icon: "🤔", text: "I can't really remember" }
+      ]
+    },
+    {
+      text: "How are you treating yourself in this low moment?",
+      options: [
+        { icon: "💛", text: "Trying to be gentle with myself" },
+        { icon: "😤", text: "Pushing through and forcing productivity" },
+        { icon: "😔", text: "Beating myself up for feeling this way" },
+        { icon: "😶", text: "Just surviving, not really thinking about it" }
+      ]
+    },
+    {
+      text: "What does your body need right now?",
+      options: [
+        { icon: "🤗", text: "Warmth — a blanket, tea, safety" },
+        { icon: "🚶", text: "Movement — gentle, no pressure" },
+        { icon: "😴", text: "Rest — I'm depleted" },
+        { icon: "🌱", text: "Something small and nourishing to eat or drink" }
+      ]
+    }
+  ],
+
+  angry: [
+    {
+      text: "What does this anger feel like inside you?",
+      options: [
+        { icon: "🔥", text: "Hot and explosive — it wants out" },
+        { icon: "🧊", text: "Cold and controlled — a slow burn" },
+        { icon: "😤", text: "Frustration building without release" },
+        { icon: "😰", text: "Anger masking something deeper — hurt or fear" }
+      ]
+    },
+    {
+      text: "What is this anger about, as honestly as you can say?",
+      options: [
+        { icon: "🤝", text: "Someone treated me unfairly or disrespected me" },
+        { icon: "🪞", text: "I'm angry at myself for something" },
+        { icon: "🌍", text: "Circumstances feel out of my control" },
+        { icon: "📣", text: "I don't feel heard or seen" }
+      ]
+    },
+    {
+      text: "How do you usually express anger?",
+      options: [
+        { icon: "💬", text: "I say what I feel — sometimes too much" },
+        { icon: "🤐", text: "I swallow it and stay quiet" },
+        { icon: "🏃", text: "I redirect it into physical activity" },
+        { icon: "📝", text: "I process it alone — journaling, thinking" }
+      ]
+    },
+    {
+      text: "Is there something underneath this anger you haven't said out loud?",
+      options: [
+        { icon: "😢", text: "Yes — I'm actually really hurt" },
+        { icon: "😨", text: "Yes — I'm scared about something" },
+        { icon: "😞", text: "Yes — I'm disappointed in someone (or myself)" },
+        { icon: "🤷", text: "No, I think it really is just anger" }
+      ]
+    },
+    {
+      text: "What would help you right now?",
+      options: [
+        { icon: "🏋️", text: "Physical release — move, run, hit a pillow" },
+        { icon: "📝", text: "Write out exactly what I want to say" },
+        { icon: "🧘", text: "Cool down techniques to slow my nervous system" },
+        { icon: "🤝", text: "Have a real conversation about what's wrong" }
+      ]
+    }
+  ],
+
+  numb: [
+    {
+      text: "How long have you been feeling this disconnection?",
+      options: [
+        { icon: "⚡", text: "Just today — something shut me down" },
+        { icon: "📅", text: "A few days" },
+        { icon: "🗓️", text: "Weeks — it's become my default" },
+        { icon: "♾️", text: "I can't remember feeling different" }
+      ]
+    },
+    {
+      text: "Which feels most true about your numbness?",
+      options: [
+        { icon: "🛡️", text: "It's protection — too much happened and I closed off" },
+        { icon: "😴", text: "It's exhaustion — I've felt everything and now there's nothing left" },
+        { icon: "❓", text: "It came on gradually and I don't know why" },
+        { icon: "🎭", text: "I'm performing okay but feel hollow inside" }
+      ]
+    },
+    {
+      text: "What do you miss about feeling things?",
+      options: [
+        { icon: "😂", text: "Genuine joy and laughter" },
+        { icon: "🤝", text: "Real connection with people" },
+        { icon: "🎯", text: "Having something I care about or want" },
+        { icon: "💃", text: "Just feeling alive and present" }
+      ]
+    },
+    {
+      text: "When was the last time you felt something — anything?",
+      options: [
+        { icon: "☀️", text: "Recently — it came and went quickly" },
+        { icon: "🗓️", text: "A while ago — it was surprising when it happened" },
+        { icon: "😔", text: "I try to feel things but they don't land" },
+        { icon: "🤷", text: "I genuinely can't remember" }
+      ]
+    },
+    {
+      text: "What feels like it might crack the surface, even a little?",
+      options: [
+        { icon: "🎵", text: "Music — something that used to hit me" },
+        { icon: "🚶", text: "Being in nature or moving my body" },
+        { icon: "💬", text: "Honest conversation with one person" },
+        { icon: "📝", text: "Writing without any expectation of feeling" }
+      ]
+    }
+  ],
+
+  overwhelmed: [
+    {
+      text: "What's the main source of this overwhelm?",
+      options: [
+        { icon: "📋", text: "Too many responsibilities, nothing feels manageable" },
+        { icon: "💭", text: "Emotional weight — too many hard feelings at once" },
+        { icon: "🔄", text: "Constant change — nothing feels stable" },
+        { icon: "📱", text: "Information overload — the world is too loud" }
+      ]
+    },
+    {
+      text: "When you're overwhelmed, what do you do?",
+      options: [
+        { icon: "🏃", text: "Throw myself into doing more — try to outrun it" },
+        { icon: "😶", text: "Shut down completely — can't start anything" },
+        { icon: "🔁", text: "Cycle between panic and avoidance" },
+        { icon: "🤝", text: "Reach for someone who grounds me" }
+      ]
+    },
+    {
+      text: "How's your sleep right now?",
+      options: [
+        { icon: "😴", text: "I can't fall asleep — mind won't stop" },
+        { icon: "😪", text: "I sleep too much — it's an escape" },
+        { icon: "⚡", text: "Interrupted — I wake up anxious" },
+        { icon: "✅", text: "Sleep is okay, this isn't about that" }
+      ]
+    },
+    {
+      text: "What does 'less overwhelmed' look like to you?",
+      options: [
+        { icon: "📋", text: "Having a clear list of just 3 things to focus on" },
+        { icon: "🌬️", text: "Being able to breathe and think clearly again" },
+        { icon: "🤝", text: "Knowing someone else has some of this with me" },
+        { icon: "🛌", text: "Permission to do less — just for today" }
+      ]
+    },
+    {
+      text: "What's one thing you could put down right now?",
+      options: [
+        { icon: "📱", text: "My phone and all its notifications" },
+        { icon: "😤", text: "A task or commitment I said yes to but shouldn't have" },
+        { icon: "🪞", text: "The pressure I'm putting on myself" },
+        { icon: "💭", text: "Trying to figure everything out at once" }
+      ]
+    }
+  ],
+
+  lonely: [
+    {
+      text: "What kind of loneliness is this?",
+      options: [
+        { icon: "👥", text: "I'm physically alone and want company" },
+        { icon: "🎭", text: "I'm surrounded by people but still feel unseen" },
+        { icon: "💔", text: "I lost a connection that mattered to me" },
+        { icon: "🔑", text: "I don't know how to let people in" }
+      ]
+    },
+    {
+      text: "When did you last feel genuinely connected to someone?",
+      options: [
+        { icon: "☀️", text: "Recently — but it's rare" },
+        { icon: "🗓️", text: "A few months ago" },
+        { icon: "📆", text: "It's been a long time" },
+        { icon: "🤔", text: "I'm not sure I ever fully have" }
+      ]
+    },
+    {
+      text: "What makes connection hard for you right now?",
+      options: [
+        { icon: "😰", text: "Fear of being rejected or judged" },
+        { icon: "😔", text: "I don't feel like I have much to offer" },
+        { icon: "🎭", text: "I don't know how to show the real me" },
+        { icon: "🌍", text: "Life circumstances — distance, timing, drift" }
+      ]
+    },
+    {
+      text: "Is there someone in your life you could reach out to today?",
+      options: [
+        { icon: "✅", text: "Yes — but I keep talking myself out of it" },
+        { icon: "🤷", text: "Maybe one person, but I don't want to burden them" },
+        { icon: "❓", text: "I'm not sure — our friendship has drifted" },
+        { icon: "😔", text: "Not really — I feel quite isolated" }
+      ]
+    },
+    {
+      text: "What would feel like a small first step toward less loneliness?",
+      options: [
+        { icon: "💬", text: "Sending one message to someone I've been thinking of" },
+        { icon: "🚶", text: "Being around people without the pressure to connect" },
+        { icon: "🌱", text: "Starting something — a class, a hobby, a community" },
+        { icon: "📝", text: "Writing out what I actually need and want from connection" }
+      ]
+    }
+  ]
+};
+
+// ══════════════════════════════════════════
+// PRESCRIPTION DATABASE
+// ══════════════════════════════════════════
+const PRESCRIPTIONS = {
+  anxious: {
+    moodLabel: "🌊 Anxious",
+    title: "Your nervous system needs gentleness, not a fight.",
+    summary: "Anxiety isn't a flaw — it's your brain trying to protect you. The goal isn't to eliminate it; it's to help your body learn it's safe enough to settle down.",
+    insights: [
+      "Anxiety lives in the body as much as the mind — physical techniques work faster than logic.",
+      "Your 'fight or flight' system can't tell the difference between a real threat and an anxious thought.",
+      "Most anxious thoughts are questions disguised as certainties.",
+      "Grounding yourself in the present moment is one of the most evidence-based tools available."
+    ],
+    techniques: [
+      { icon: "🌬️", name: "4-7-8 Breathing", desc: "Inhale for 4 counts, hold for 7, exhale for 8. This activates your parasympathetic nervous system within 90 seconds." },
+      { icon: "5️⃣", name: "5-4-3-2-1 Grounding", desc: "Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. Pulls your nervous system back to the present." },
+      { icon: "✍️", name: "Worry journaling", desc: "Write down your anxious thought, then ask: 'What's actually likely? What can I control?' Externalizing thoughts reduces their power." },
+      { icon: "🧊", name: "Cold water reset", desc: "Splash cold water on your face or hold something cold. This triggers the dive reflex and slows heart rate quickly." }
+    ],
+    affirmation: "You have survived every anxious moment so far. This one will pass too.",
+    resources: ["Breathing techniques", "CBT thought records", "Body scan meditation", "Mood quiz again"]
+  },
+
+  sad: {
+    moodLabel: "🌧️ Sad",
+    title: "Sadness is not weakness. It's the cost of caring.",
+    summary: "Sadness often means something mattered to you. Be careful not to fight it too hard — that tends to make it louder. What it usually needs is acknowledgment and gentleness.",
+    insights: [
+      "Trying to think your way out of sadness rarely works — it needs to move through the body.",
+      "Sadness that isn't given space tends to show up as numbness, irritability, or exhaustion instead.",
+      "Rest and nourishment aren't rewards for productivity — they're medicine.",
+      "Small acts of self-kindness signal safety to your brain over time."
+    ],
+    techniques: [
+      { icon: "🌊", name: "Let yourself feel it", desc: "Set a 10-minute timer and let yourself be sad without distraction. Cry if it comes. Feeling it fully often shortens it." },
+      { icon: "🚶", name: "Gentle movement", desc: "A slow 15-minute walk, especially outside, has measurable mood effects. No pressure, no pace — just moving through the world." },
+      { icon: "🤗", name: "Comfort ritual", desc: "Make something warm to drink, wrap up in a blanket. Sensory warmth genuinely activates the same brain regions as social warmth." },
+      { icon: "💬", name: "Tell one person", desc: "You don't need advice. Text someone: 'I'm having a hard day.' That's it. Connection is medicine." }
+    ],
+    affirmation: "You are allowed to be sad and still be worthy of good things.",
+    resources: ["Self-compassion exercises", "Behavioral activation guide", "Grief journaling", "Mood quiz again"]
+  },
+
+  angry: {
+    moodLabel: "🔥 Angry",
+    title: "Anger is information. It's telling you something matters.",
+    summary: "Anger is almost always a signal — about a boundary crossed, a need unmet, or a hurt underneath. The challenge isn't to suppress it but to listen to what it's actually saying.",
+    insights: [
+      "Under most anger there's usually a primary emotion — hurt, fear, or shame — that feels more vulnerable.",
+      "Suppressed anger doesn't disappear; it becomes resentment, depression, or physical tension.",
+      "Expressing anger impulsively often creates more problems. The goal is regulated expression.",
+      "Anger that comes in a pattern often points to something deeper worth exploring."
+    ],
+    techniques: [
+      { icon: "🏃", name: "Physical discharge", desc: "Run, do jumping jacks, hit a pillow, tear paper. Your body primed for action — give it action. 10 minutes changes your biochemistry." },
+      { icon: "✍️", name: "Unsent letter", desc: "Write what you actually want to say to the person or situation. Don't censor. You won't send it. Then ask: what am I really trying to say?" },
+      { icon: "🌬️", name: "Elongated exhale", desc: "Breathe in for 4 counts, out for 8. Long exhalations activate the brake on your nervous system faster than almost anything else." },
+      { icon: "🔍", name: "Beneath the anger", desc: "Ask yourself: what is this anger protecting me from feeling? The honest answer is usually the thing that needs attention." }
+    ],
+    affirmation: "Your anger is valid. And you are capable of choosing what to do with it.",
+    resources: ["Emotion regulation techniques", "Nonviolent communication", "Anger journaling", "Mood quiz again"]
+  },
+
+  numb: {
+    moodLabel: "🌫️ Numb",
+    title: "Numbness is your mind's way of buying time.",
+    summary: "Feeling nothing is still feeling something. Numbness is often the result of too much — too much emotion, too much disappointment, or too much time spent disconnected from the body. The path back is usually through small, sensory moments.",
+    insights: [
+      "Numbness is often the nervous system's last resort when overwhelm becomes unbearable.",
+      "Emotions that are suppressed don't vanish — they often accumulate and find other outlets.",
+      "Coming back to feeling usually happens gradually through the body, not through thinking.",
+      "Being gentle with numbness tends to dissolve it faster than forcing yourself to feel."
+    ],
+    techniques: [
+      { icon: "🌿", name: "Sensory activation", desc: "Hold something cold, smell something strong, take a hot shower. Sensory input bypasses cognitive numbness and anchors you in the body." },
+      { icon: "🎵", name: "Music as portal", desc: "Put on something that used to move you. Don't try to feel — just listen. Let whatever comes, come." },
+      { icon: "📝", name: "Low-stakes writing", desc: "Write: 'I notice…' five times and complete each sentence with whatever comes, no matter how flat it sounds. Observation is a way in." },
+      { icon: "🌳", name: "Just be outside", desc: "No agenda. No phone. Five minutes of being in natural light and open air. Your nervous system responds to the outside world." }
+    ],
+    affirmation: "You don't have to force yourself to feel. Healing has its own timing.",
+    resources: ["Somatic exercises", "Mindfulness for dissociation", "Creative expression prompts", "Mood quiz again"]
+  },
+
+  overwhelmed: {
+    moodLabel: "🌀 Overwhelmed",
+    title: "You can only do one thing at a time. That's enough.",
+    summary: "Overwhelm comes from asking yourself to carry everything at once — cognitively and emotionally. The antidote is almost always simplification: smaller, slower, less. Not laziness. Sustainability.",
+    insights: [
+      "The overwhelmed mind genuinely cannot prioritize — everything feels equally urgent, which is a trick of stress hormones.",
+      "Decision fatigue and mental overload feel identical to being incapable. You're not incapable.",
+      "Rest isn't a reward for finishing everything. It's part of how things get finished.",
+      "One small completed task creates more psychological relief than twenty partially-started ones."
+    ],
+    techniques: [
+      { icon: "📋", name: "The 3-item list", desc: "Write down everything swirling in your head. Then circle just three things that actually matter today. Do only those. Tomorrow repeats." },
+      { icon: "⏱️", name: "10-minute rule", desc: "Pick the thing you're most avoiding. Set a timer for 10 minutes. Only do that. Stop when the timer ends. Starting is the hardest part." },
+      { icon: "🌬️", name: "Box breathing", desc: "Inhale 4 counts, hold 4, exhale 4, hold 4. Repeat 4 times. This resets your cortisol response within minutes." },
+      { icon: "🚫", name: "One permission", desc: "Give yourself permission to drop one thing today — guilt free. Not forever. Just today. Write it down. Say it out loud." }
+    ],
+    affirmation: "You don't have to solve everything today. Showing up is already something.",
+    resources: ["Time management for anxiety", "Cognitive defusion techniques", "Rest as strategy", "Mood quiz again"]
+  },
+
+  lonely: {
+    moodLabel: "🌑 Lonely",
+    title: "Loneliness is the ache of connection — which means you still want it.",
+    summary: "Loneliness isn't about the number of people around you. It's about feeling unseen. The most effective paths through it are gentle and small — not grand gestures, but tiny, real moments of contact.",
+    insights: [
+      "Chronic loneliness can make connection feel more threatening, not less — our brain goes into self-protection.",
+      "Vulnerability is counterintuitive: we hide when lonely, but hiding deepens loneliness.",
+      "Shared activity often creates connection more naturally than direct conversation.",
+      "Self-compassion — treating yourself the way a good friend would — genuinely reduces the pain of loneliness."
+    ],
+    techniques: [
+      { icon: "💬", name: "Send the message", desc: "Think of one person. Not a long catch-up — just: 'I've been thinking of you.' That's it. You don't have to explain or perform okay." },
+      { icon: "🌳", name: "Be near people", desc: "Go somewhere with people — a café, a library, a park. You don't have to talk to anyone. Being near humans helps even passively." },
+      { icon: "💌", name: "Write to yourself", desc: "Write a letter from the version of you that has connection — what would they want this version to know? This builds internal companionship." },
+      { icon: "🌱", name: "Find one shared interest", desc: "Look for one local or online community around something you genuinely care about. Belonging often grows from shared interest, not forced socializing." }
+    ],
+    affirmation: "The fact that you feel lonely means your heart still reaches for others. That capacity is precious.",
+    resources: ["Connection-building exercises", "Social anxiety strategies", "Self-compassion practice", "Mood quiz again"]
+  }
+};
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let selectedMood = null;
+let questions     = [];
+let answers       = []; // array of selected option indices
+let currentQ      = 0;
+
+// DOM
+const stepMood      = document.getElementById('step-mood');
+const stepQuestions = document.getElementById('step-questions');
+const stepResult    = document.getElementById('step-result');
+const moodCards     = document.querySelectorAll('.mood-card');
+const moodPill      = document.getElementById('quiz-mood-pill');
+const progressFill  = document.getElementById('progress-fill');
+const qCurrent      = document.getElementById('q-current');
+const qTotal        = document.getElementById('q-total');
+const questionArea  = document.getElementById('question-area');
+
+// ── MOOD SELECT ──
+moodCards.forEach(card => {
+  card.addEventListener('click', () => {
+    selectedMood = card.dataset.mood;
+    startQuiz();
+  });
+});
+
+function startQuiz() {
+  questions = QUESTION_BANK[selectedMood];
+  answers   = new Array(questions.length).fill(null);
+  currentQ  = 0;
+
+  const meta = { anxious:'🌊 Anxious', sad:'🌧️ Sad', angry:'🔥 Angry', numb:'🌫️ Numb', overwhelmed:'🌀 Overwhelmed', lonely:'🌑 Lonely' };
+  moodPill.textContent = meta[selectedMood] || selectedMood;
+  qTotal.textContent = questions.length;
+
+  stepMood.classList.add('hidden');
+  stepQuestions.classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  qCurrent.textContent = currentQ + 1;
+  progressFill.style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+
+  questionArea.innerHTML = `
+    <div class="question-block">
+      <div class="question-number">Question ${currentQ + 1}</div>
+      <div class="question-text">${q.text}</div>
+      <div class="options-grid">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn ${answers[currentQ] === i ? 'selected' : ''}" data-index="${i}">
+            <div class="option-icon">${opt.icon}</div>
+            <div class="option-text">${opt.text}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-nav">
+        ${currentQ > 0 ? '<button class="q-back" id="q-back">← Back</button>' : ''}
+        <button class="q-next" id="q-next" ${answers[currentQ] === null ? 'disabled' : ''}>
+          ${currentQ < questions.length - 1 ? 'Next →' : 'See my results'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  // Option clicks
+  questionArea.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      answers[currentQ] = parseInt(btn.dataset.index);
+      questionArea.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('q-next').disabled = false;
+    });
+  });
+
+  // Nav
+  const nextBtn = document.getElementById('q-next');
+  const backBtn = document.getElementById('q-back');
+  nextBtn?.addEventListener('click', () => {
+    if (currentQ < questions.length - 1) {
+      currentQ++; renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+  backBtn?.addEventListener('click', () => { currentQ--; renderQuestion(); });
+}
+
+// ── RESULT ──
+function showResult() {
+  stepQuestions.classList.add('hidden');
+  stepResult.classList.remove('hidden');
+
+  const rx = PRESCRIPTIONS[selectedMood];
+
+  document.getElementById('rx-mood-label').textContent = rx.moodLabel;
+  document.getElementById('rx-date').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('rx-title').textContent = rx.title;
+  document.getElementById('rx-summary').textContent = rx.summary;
+
+  // Insights
+  const insightsList = document.getElementById('rx-insights');
+  insightsList.innerHTML = rx.insights.map(i => `<li>${i}</li>`).join('');
+
+  // Techniques
+  const techEl = document.getElementById('rx-techniques');
+  techEl.innerHTML = rx.techniques.map(t => `
+    <div class="rx-technique">
+      <div class="technique-icon">${t.icon}</div>
+      <div class="technique-body">
+        <div class="technique-name">${t.name}</div>
+        <div class="technique-desc">${t.desc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Affirmation
+  document.getElementById('rx-affirmation').textContent = `"${rx.affirmation}"`;
+
+  // Resources
+  const resEl = document.getElementById('rx-resources');
+  resEl.innerHTML = rx.resources.map(r =>
+    r === 'Mood quiz again'
+      ? `<span class="rx-resource-tag" id="rx-retry-tag">↺ ${r}</span>`
+      : `<span class="rx-resource-tag">${r}</span>`
+  ).join('');
+
+  document.getElementById('rx-retry-tag')?.addEventListener('click', resetQuiz);
+
+  // Scroll
+  stepResult.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── RESTART ──
+document.getElementById('rx-restart').addEventListener('click', resetQuiz);
+
+function resetQuiz() {
+  stepResult.classList.add('hidden');
+  stepMood.classList.remove('hidden');
+  selectedMood = null; answers = []; currentQ = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
